@@ -1,0 +1,26 @@
+# SaaS websites
+
+Landing page and product website demos for SaaS products. Each folder is a finished, multi-page site with its own live link. Plain HTML, CSS and JavaScript with no build step; some use three.js for 3D.
+
+Made by [Sifat Ahmed](https://sifat.codes). Browse every demo with previews at **https://sifat.codes/#websites**.
+
+| Site | What it is | Live |
+|---|---|---|
+| [Flowly](flowly) | Automation product landing page | [flowly.sifat.codes](https://flowly.sifat.codes/) |
+
+## Other collections
+
+- [portfolio-websites](https://github.com/hellosifat-dev/portfolio-websites)
+- [business-websites](https://github.com/hellosifat-dev/business-websites)
+- [product-websites](https://github.com/hellosifat-dev/product-websites)
+
+## Use them
+
+Free to use under the MIT license, including for client work. Copy a folder and serve it:
+
+    cd flowly
+    npx serve .
+
+Brands, people and contact details in the demos are fictional. Photos are from Unsplash.
+
+Instagram: [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) · Email: hello@sifat.email
