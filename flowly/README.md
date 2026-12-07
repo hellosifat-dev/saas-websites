@@ -1,40 +1,25 @@
 # Flowly
 
-Clean SaaS landing that sells. A saas product website demo.
+Clean SaaS landing that sells.
 
 **Live:** https://flowly.sifat.codes/
 
-![Flowly preview](preview.jpg)
+![Flowly website preview](preview.jpg)
 
 ## About
-
-Flowly is a fictional brand. I designed and built this site as a demo of what a modern saas product website can look like: responsive, animated and fast to load.
-
-- Single `index.html` file: hand-written HTML, CSS and vanilla JavaScript, no build step
-- Scroll-reveal and hover animations, with `prefers-reduced-motion` support
-- Mobile-first layout tested from 390px phones to 1440px desktops
-- Photos from [Unsplash](https://unsplash.com/license)
+- A multi-page site for a fictional workflow automation tool: product home, pricing, an integrations directory with a detail page for each app, customer stories, a changelog, a demo booking page and a 404.
+- The home page opens with a timed intro, then walks through one real automation as you scroll: a pinned product window reads an invoice, matches it, asks for approval in chat and files it.
+- Motion graphics drawn in SVG and code: packets of work travelling between app nodes, a scroll-drawn "hours saved" chart and closing waves. Add `?reel` to the URL for a hands-free tour of the home page.
+- Working tools that remember your choices: a seat calculator with monthly and yearly prices, a savings calculator, search, filters and sorting for 24 integrations, a changelog filter and a demo booking form with day and time slots.
+- Accessible and responsive from 390px phones to wide desktops, with a skip link, keyboard support and a calmer version for people who prefer reduced motion.
 
 ## Use it
+Free to use under the MIT license: take the code for your own project.
 
-Free to use under the MIT license: take the code for your own project, change the content and ship it.
+    npx serve .
 
-1. [Download the ZIP](https://github.com/hellosifat-dev/flowly-site/archive/refs/heads/main.zip) or clone the repo.
-2. Open `index.html` in a browser, or serve the folder:
+Open http://localhost:3000. It has no build step; all content lives in `js/data.js`.
 
-   ```sh
-   npx serve .
-   ```
+All demos: https://sifat.codes/#websites · Instagram: [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) · hello@sifat.email
 
-3. Replace the brand name, text and photos with your own. There is no build step.
-
-Brand content is fictional; photos are from [Unsplash](https://unsplash.com/license) under their license.
-
-## More demos
-
-All websites: https://sifat.codes/#websites
-
-Want a website like this? Message me on Instagram [@sifat.ahmed_](https://www.instagram.com/sifat.ahmed_/) or email hello@sifat.email.
-
----
-Built by [Sifat Ahmed](https://sifat.email), full-stack developer.
+Built by [Sifat Ahmed](https://sifat.codes), full-stack developer.
