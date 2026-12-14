@@ -6,6 +6,8 @@ Made by [Sifat Ahmed](https://sifat.codes). Browse every demo with previews at *
 
 | Site | What it is | Live |
 |---|---|---|
+| [Nearly There](nearly-there) | Studio that only makes loading screens: 24 loaders to take with their code, and a maker for your own | [nearly-there.sifat.codes](https://nearly-there.sifat.codes/) |
+| [Mishti Kotha](mishti-kotha) | Bangla study app taught by a 3D rosogolla: feed it the right word and it is delighted, take too long and it falls asleep | [mishti-kotha.sifat.codes](https://mishti-kotha.sifat.codes/) |
 | [Flowly](flowly) | Automation product landing page | [flowly.sifat.codes](https://flowly.sifat.codes/) |
 
 ## Other collections
