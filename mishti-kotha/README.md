@@ -20,7 +20,7 @@ A fictional app for learning Bangla. The teacher is a sweet with a temper: it wa
 
 ## How it is made
 
-Plain HTML, CSS and JavaScript modules, no build step. `js/sweet.js` makes the characters from simple shapes in code and gives them their moods. `js/stage.js` draws them in one see-through canvas over the page: each stands in an ordinary element, so the layout decides where it goes. `js/trace.js` is the slate. Spoken Bangla uses the voice of the device, if it has one. Without 3D graphics the page shows still pictures instead.
+Plain HTML, CSS and JavaScript modules, no build step. `js/skin.js` has the light and the materials: milk sponge, syrup, fired clay. Their pores and finger marks are small pictures in `img/skin`, all made in code. `js/sweet.js` makes the characters from simple shapes in code and gives them their moods. `js/stage.js` draws them in one see-through canvas over the page: each stands in an ordinary element, so the layout decides where it goes. `js/trace.js` is the slate. Spoken Bangla uses the voice of the device, if it has one. Without 3D graphics the page shows still pictures instead.
 
 Open `index.html` through any static server, for example `npx serve`.
 
