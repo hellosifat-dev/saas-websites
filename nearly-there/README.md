@@ -34,5 +34,6 @@ The code you copy slows down for people who ask their device for less motion. Op
 ## Credits
 
 - Fonts: Boldonse and Host Grotesk, SIL Open Font License, from Google Fonts
+- Textures and lighting from [Poly Haven](https://polyhaven.com) (CC0): the painted plaster on the walls, and the "Studio Small 09" HDRI the objects were lit with when they were rendered
 
 The studio, its address and its prices are invented. The form sends nothing. MIT licence: use the loaders anywhere. Website by [Sifat Ahmed](https://sifat.codes/).

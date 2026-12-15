@@ -70,3 +70,6 @@
 
 /* ---------- the maker's drum: a round window in an enamelled steel ring ---------- */
 .drum { border-color: transparent; background: url(../img/real/drum.webp) center / 100% 100% no-repeat border-box, #fff border-box; box-shadow: 0 34px 44px rgb(8 60 50 / 0.34); }
+
+/* the walls are a photographed painted plaster (Poly Haven, CC0), stored grey and laid into the paint colour */
+.hero, .hold, .belt, .pull, .slot, .foot, .mk, .ts, .or, .lost, .qa, .lib, .d1, .d2, .d3, .f-in { background-blend-mode: soft-light, normal; }
