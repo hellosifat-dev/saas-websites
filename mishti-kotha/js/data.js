@@ -1,34 +1,75 @@
-// Every word, letter and line on the site.
-// [Bangla, how to say it, English, box]
-export const WORDS = [
-  ['জল', 'jol', 'water', 'food'], ['ভাত', 'bhat', 'cooked rice', 'food'], ['মাছ', 'machh', 'fish', 'food'], ['ডিম', 'dim', 'egg', 'food'], ['চা', 'cha', 'tea', 'food'], ['আম', 'am', 'mango', 'food'], ['কলা', 'kola', 'banana', 'food'], ['রুটি', 'ruti', 'flatbread', 'food'], ['মিষ্টি', 'mishti', 'sweet', 'food'],
-  ['মা', 'ma', 'mother', 'people'], ['বাবা', 'baba', 'father', 'people'], ['ভাই', 'bhai', 'brother', 'people'], ['বোন', 'bon', 'sister', 'people'], ['দাদি', 'dadi', "father's mother", 'people'], ['নানা', 'nana', "mother's father", 'people'], ['বন্ধু', 'bondhu', 'friend', 'people'], ['শিশু', 'shishu', 'child', 'people'], ['অতিথি', 'otithi', 'guest', 'people'],
-  ['বাড়ি', 'bari', 'house', 'town'], ['রাস্তা', 'rasta', 'road', 'town'], ['বাজার', 'bajar', 'market', 'town'], ['নদী', 'nodi', 'river', 'town'], ['নৌকা', 'nouka', 'boat', 'town'], ['রিকশা', 'riksha', 'rickshaw', 'town'], ['বৃষ্টি', 'brishti', 'rain', 'town'], ['সূর্য', 'shurjo', 'sun', 'town'], ['চাঁদ', 'chand', 'moon', 'town'],
-  ['ভালো', 'bhalo', 'good', 'feel'], ['খুশি', 'khushi', 'happy', 'feel'], ['ক্লান্ত', 'klanto', 'tired', 'feel'], ['রাগ', 'rag', 'anger', 'feel'], ['গরম', 'gorom', 'hot', 'feel'], ['ঠান্ডা', 'thanda', 'cold', 'feel'], ['বড়', 'boro', 'big', 'feel'], ['ছোট', 'chhoto', 'small', 'feel'], ['সুন্দর', 'shundor', 'beautiful', 'feel'],
-  ['এক', 'ek', 'one', 'count'], ['দুই', 'dui', 'two', 'count'], ['তিন', 'tin', 'three', 'count'], ['চার', 'char', 'four', 'count'], ['পাঁচ', 'panch', 'five', 'count'], ['ছয়', 'chhoy', 'six', 'count'], ['সাত', 'shat', 'seven', 'count'], ['আট', 'at', 'eight', 'count'], ['নয়', 'noy', 'nine', 'count'],
-].map(([bn, say, en, box]) => ({ bn, say, en, box }));
-export const BOXES = [['food', 'To eat', '#ffb02e'], ['people', 'At the door', '#ff9ac1'], ['town', 'Outside', '#7be0cf'], ['feel', 'How it is', '#b9e769'], ['count', 'One to nine', '#ffd23f']];
+// Everything the children learn, and everything the teacher says. Bangla first, then English for the grown-ups.
 
-// [letter, how it sounds, example, how to say it, what it means]
-export const VOWELS = [['অ', 'aw', 'অতিথি', 'otithi', 'guest'], ['আ', 'aa', 'আম', 'am', 'mango'], ['ই', 'i', 'ইলিশ', 'ilish', 'hilsa fish'], ['ঈ', 'ee', 'ঈদ', 'eed', 'Eid'], ['উ', 'u', 'উট', 'ut', 'camel'], ['ঊ', 'oo', 'ঊষা', 'usha', 'dawn'], ['ঋ', 'ri', 'ঋতু', 'ritu', 'season'], ['এ', 'e', 'এক', 'ek', 'one'], ['ঐ', 'oi', 'ঐক্য', 'oikko', 'unity'], ['ও', 'o', 'ওষুধ', 'oshudh', 'medicine'], ['ঔ', 'ou', 'ঔষধ', 'oushodh', 'remedy']];
-export const CONS = [['ক', 'kaw', 'কলা', 'kola', 'banana'], ['খ', 'khaw', 'খাতা', 'khata', 'notebook'], ['গ', 'gaw', 'গান', 'gan', 'song'], ['ঘ', 'ghaw', 'ঘর', 'ghor', 'room'], ['চ', 'chaw', 'চা', 'cha', 'tea'], ['ছ', 'chhaw', 'ছাতা', 'chhata', 'umbrella'], ['জ', 'jaw', 'জল', 'jol', 'water'], ['ঝ', 'jhaw', 'ঝড়', 'jhor', 'storm'], ['ট', 'taw', 'টাকা', 'taka', 'money'], ['ঠ', 'thaw', 'ঠান্ডা', 'thanda', 'cold'], ['ড', 'daw', 'ডিম', 'dim', 'egg'], ['ঢ', 'dhaw', 'ঢাকা', 'Dhaka', 'Dhaka'], ['ত', 'taw, softly', 'তারা', 'tara', 'star'], ['থ', 'thaw, softly', 'থালা', 'thala', 'plate'], ['দ', 'daw, softly', 'দই', 'doi', 'yoghurt'], ['ধ', 'dhaw, softly', 'ধান', 'dhan', 'rice in the field'], ['ন', 'naw', 'নদী', 'nodi', 'river'], ['প', 'paw', 'পাখি', 'pakhi', 'bird'], ['ফ', 'faw', 'ফুল', 'ful', 'flower'], ['ব', 'baw', 'বই', 'boi', 'book'], ['ভ', 'bhaw', 'ভাত', 'bhat', 'cooked rice'], ['ম', 'maw', 'মাছ', 'machh', 'fish'], ['র', 'raw', 'রাত', 'rat', 'night'], ['ল', 'law', 'লাল', 'lal', 'red'], ['শ', 'shaw', 'শীত', 'sheet', 'winter'], ['স', 'shaw', 'সাগর', 'shagor', 'sea'], ['হ', 'haw', 'হাত', 'hat', 'hand']];
-export const LETTERS = [...VOWELS, ...CONS].map(([ch, snd, ex, say, en]) => ({ ch, snd, ex, say, en }));
+// Pictures: one photo each in img/pic. [key, Bangla, how to say it, English, what the teacher says about it (bn), (en)]
+const P = [
+  ['cat', 'বিড়াল', 'biral', 'cat', 'বিড়াল ডাকে মিয়াও মিয়াও।', 'The cat says miaow.'],
+  ['dog', 'কুকুর', 'kukur', 'dog', 'কুকুর ডাকে ঘেউ ঘেউ।', 'The dog says woof woof.'],
+  ['cow', 'গরু', 'goru', 'cow', 'গরু ডাকে হাম্বা।', 'The cow says moo.'],
+  ['goat', 'ছাগল', 'chhagol', 'goat', 'ছাগল ডাকে ভ্যা ভ্যা।', 'The goat says baa.'],
+  ['duck', 'হাঁস', 'hansh', 'duck', 'হাঁস ডাকে প্যাঁক প্যাঁক।', 'The duck says quack quack.'],
+  ['hen', 'মুরগি', 'murgi', 'hen', 'মুরগি ডাকে কক কক।', 'The hen says cluck cluck.'],
+  ['fish', 'মাছ', 'machh', 'fish', 'মাছ জলে সাঁতার কাটে।', 'The fish swims in the water.'],
+  ['parrot', 'টিয়া', 'tia', 'parrot', 'টিয়া পাখি সবুজ।', 'The parrot is green.'],
+  ['elephant', 'হাতি', 'hati', 'elephant', 'হাতির আছে লম্বা শুঁড়।', 'The elephant has a long trunk.'],
+  ['tiger', 'বাঘ', 'bagh', 'tiger', 'বাঘ বলে হালুম!', 'The tiger says halum!'],
+  ['butterfly', 'প্রজাপতি', 'projapoti', 'butterfly', 'প্রজাপতি ফুলে ফুলে ওড়ে।', 'The butterfly flies from flower to flower.'],
+  ['frog', 'ব্যাঙ', 'byang', 'frog', 'ব্যাঙ ডাকে ঘ্যাঙর ঘ্যাঙ।', 'The frog says croak croak.'],
+  ['mango', 'আম', 'am', 'mango', 'আম হলুদ আর মিষ্টি।', 'The mango is yellow and sweet.'],
+  ['banana', 'কলা', 'kola', 'banana', 'কলা লম্বা আর হলুদ।', 'The banana is long and yellow.'],
+  ['jackfruit', 'কাঁঠাল', 'kanthal', 'jackfruit', 'কাঁঠাল অনেক বড়।', 'The jackfruit is very big.'],
+  ['lychee', 'লিচু', 'lichu', 'lychee', 'লিচুর ভেতরটা সাদা।', 'The lychee is white inside.'],
+  ['guava', 'পেয়ারা', 'peyara', 'guava', 'পেয়ারা সবুজ।', 'The guava is green.'],
+  ['apple', 'আপেল', 'apel', 'apple', 'আপেল লাল।', 'The apple is red.'],
+  ['orange', 'কমলা', 'komla', 'orange', 'কমলা গোল।', 'The orange is round.'],
+  ['pineapple', 'আনারস', 'anarosh', 'pineapple', 'আনারসের মাথায় পাতা।', 'The pineapple has leaves on its head.'],
+  ['watermelon', 'তরমুজ', 'tormuj', 'watermelon', 'তরমুজের ভেতরটা লাল।', 'The watermelon is red inside.'],
+  ['grapes', 'আঙুর', 'angur', 'grapes', 'আঙুর থোকায় থোকায় ধরে।', 'Grapes grow in bunches.'],
+];
+export const PICS = Object.fromEntries(P.map(([k, bn, say, en, lb, le]) => [k, { k, bn, say, en, line: [lb, le], img: `img/pic/${k}.webp` }]));
+export const ANIMALS = P.slice(0, 12).map((p) => PICS[p[0]]);
+export const FRUITS = P.slice(12).map((p) => PICS[p[0]]);
 
-export const DAYS = [['শনিবার', 'shonibar', 'Saturday', 'The Bangla week starts here.'], ['রবিবার', 'robibar', 'Sunday', 'Five minutes, six new words.'], ['সোমবার', 'shombar', 'Monday', 'Yesterday’s words come back once.'], ['মঙ্গলবার', 'mongolbar', 'Tuesday', 'Your first whole sentence.'], ['বুধবার', 'budhbar', 'Wednesday', 'You were busy. Nothing is taken away.'], ['বৃহস্পতিবার', 'brihoshpotibar', 'Thursday', 'It asks where you were, then carries on.'], ['শুক্রবার', 'shukrobar', 'Friday', 'Day off. Eat something sweet.']];
+// [Bangla, how to say it, English, colour, something that colour]
+export const COLOURS = [['লাল', 'lal', 'red', '#e3173e', 'apple'], ['হলুদ', 'holud', 'yellow', '#ffc61a', 'banana'], ['সবুজ', 'shobuj', 'green', '#2f9e44', 'parrot'], ['নীল', 'nil', 'blue', '#2563d9', null], ['কমলা', 'komla', 'orange', '#ff8616', 'orange'], ['গোলাপি', 'golapi', 'pink', '#ff86b6', null], ['বেগুনি', 'beguni', 'purple', '#7a3cc2', 'grapes'], ['সাদা', 'shada', 'white', '#ffffff', 'duck']].map(([bn, say, en, c, pic]) => ({ k: en, bn, say, en, c, pic }));
+
+// ১ to ১০
+export const NUMS = [['১', 'এক', 'ek', 'one'], ['২', 'দুই', 'dui', 'two'], ['৩', 'তিন', 'tin', 'three'], ['৪', 'চার', 'char', 'four'], ['৫', 'পাঁচ', 'panch', 'five'], ['৬', 'ছয়', 'chhoy', 'six'], ['৭', 'সাত', 'shat', 'seven'], ['৮', 'আট', 'at', 'eight'], ['৯', 'নয়', 'noy', 'nine'], ['১০', 'দশ', 'dosh', 'ten']].map(([d, bn, say, en], i) => ({ n: i + 1, d, bn, say, en }));
+
+// All fifty letters, each with the word a child meets it in. [letter, how it sounds, word, how to say it, English, picture]
+export const VOWELS = [['অ', 'aw', 'অজগর', 'ojogor', 'python'], ['আ', 'aa', 'আম', 'am', 'mango', 'mango'], ['ই', 'i', 'ইঁদুর', 'indur', 'mouse'], ['ঈ', 'ee', 'ঈগল', 'eegol', 'eagle'], ['উ', 'u', 'উট', 'ut', 'camel'], ['ঊ', 'oo', 'ঊষা', 'usha', 'dawn'], ['ঋ', 'ri', 'ঋষি', 'rishi', 'wise old man'], ['এ', 'e', 'একতারা', 'ektara', 'one-string lute'], ['ঐ', 'oi', 'ঐরাবত', 'oirabot', 'the white elephant of the old stories'], ['ও', 'o', 'ওল', 'ol', 'elephant-foot yam'], ['ঔ', 'ou', 'ঔষধ', 'oushodh', 'medicine']];
+export const CONS = [['ক', 'ko', 'কলা', 'kola', 'banana', 'banana'], ['খ', 'kho', 'খরগোশ', 'khorgosh', 'rabbit'], ['গ', 'go', 'গরু', 'goru', 'cow', 'cow'], ['ঘ', 'gho', 'ঘড়ি', 'ghori', 'clock'], ['ঙ', 'ngo', 'ব্যাঙ', 'byang', 'frog', 'frog'], ['চ', 'cho', 'চশমা', 'choshma', 'glasses'], ['ছ', 'chho', 'ছাগল', 'chhagol', 'goat', 'goat'], ['জ', 'jo', 'জাহাজ', 'jahaj', 'ship'], ['ঝ', 'jho', 'ঝিনুক', 'jhinuk', 'shell'], ['ঞ', 'nyo', 'মিঞা', 'mia', 'gentleman'], ['ট', 'to', 'টিয়া', 'tia', 'parrot', 'parrot'], ['ঠ', 'tho', 'ঠোঁট', 'thont', 'lips'], ['ড', 'do', 'ডিম', 'dim', 'egg'], ['ঢ', 'dho', 'ঢোল', 'dhol', 'drum'], ['ণ', 'no', 'হরিণ', 'horin', 'deer'], ['ত', 'to, softly', 'তরমুজ', 'tormuj', 'watermelon', 'watermelon'], ['থ', 'tho, softly', 'থালা', 'thala', 'plate'], ['দ', 'do, softly', 'দই', 'doi', 'yoghurt'], ['ধ', 'dho, softly', 'ধান', 'dhan', 'rice in the field'], ['ন', 'no', 'নৌকা', 'nouka', 'boat'], ['প', 'po', 'পেয়ারা', 'peyara', 'guava', 'guava'], ['ফ', 'pho', 'ফুল', 'phul', 'flower'], ['ব', 'bo', 'বাঘ', 'bagh', 'tiger', 'tiger'], ['ভ', 'bho', 'ভালুক', 'bhaluk', 'bear'], ['ম', 'mo', 'মাছ', 'machh', 'fish', 'fish'], ['য', 'jo', 'যব', 'job', 'barley'], ['র', 'ro', 'রসগোল্লা', 'roshogolla', 'rosogolla', 'golla'], ['ল', 'lo', 'লিচু', 'lichu', 'lychee', 'lychee'], ['শ', 'sho', 'শাপলা', 'shapla', 'water lily'], ['ষ', 'sho', 'ষাঁড়', 'shar', 'bull'], ['স', 'sho', 'সিংহ', 'shingho', 'lion'], ['হ', 'ho', 'হাতি', 'hati', 'elephant', 'elephant'], ['ড়', 'ro', 'পাহাড়', 'pahar', 'hill'], ['ঢ়', 'rho', 'আষাঢ়', 'ashar', 'the first rainy month'], ['য়', 'yo', 'ময়ূর', 'moyur', 'peacock'], ['ৎ', 't', 'শরৎ', 'shorot', 'autumn'], ['ং', 'ng', 'রং', 'rong', 'colour'], ['ঃ', 'h', 'উঃ', 'uh', 'ouch'], ['ঁ', 'through the nose', 'চাঁদ', 'chand', 'moon']];
+export const LETTERS = [...VOWELS, ...CONS].map(([ch, snd, ex, say, en, pic]) => ({ ch, snd, ex, say, en, pic: pic === 'golla' ? 'img/golla.webp' : pic ? `img/pic/${pic}.webp` : null, vowel: VOWELS.some((v) => v[0] === ch) }));
+/** How the teacher reads a letter out: "ক। ক-তে কলা।" Letters that only sit inside a word say where they sit. */
+export const readOut = (l) => (['ঙ', 'ণ', 'ৎ', 'ং', 'ঃ', 'ঁ', 'ড়', 'ঢ়', 'য়', 'ঞ'].includes(l.ch) ? `${l.ex}। ${l.ex}-এর মধ্যে আছে ${l.ch}।` : `${l.ch}। ${l.ch}-তে ${l.ex}।`);
+
+// Rhymes. All old enough to belong to everyone: folk rhymes, Jogindranath Sarkar (1897) and Rabindranath Tagore.
+export const RHYMES = [
+  { k: 'chand', bn: 'আয় আয় চাঁদ মামা', en: 'Come, Uncle Moon', by: ['লোকছড়া', 'Folk rhyme'], pic: null, sky: 1, lines: [['আয় আয় চাঁদ মামা টিপ দিয়ে যা,', 'Come, come, Uncle Moon, put a dot on our forehead,'], ['চাঁদের কপালে চাঁদ টিপ দিয়ে যা।', 'a little moon on the moon’s own forehead.'], ['ধান ভানলে কুঁড়ো দেব,', 'When we husk the rice we will give you the bran,'], ['মাছ কাটলে মুড়ো দেব,', 'when we cut the fish we will give you the head,'], ['কালো গাইয়ের দুধ দেব,', 'we will give you milk from the black cow,'], ['দুধ খাবার বাটি দেব,', 'and a little bowl to drink it from.'], ['চাঁদের কপালে চাঁদ টিপ দিয়ে যা।', 'A little moon on the moon’s own forehead.']] },
+  { k: 'tota', bn: 'আতা গাছে তোতা পাখি', en: 'A parrot in the custard-apple tree', by: ['লোকছড়া', 'Folk rhyme'], pic: 'parrot', lines: [['আতা গাছে তোতা পাখি,', 'A parrot in the custard-apple tree,'], ['ডালিম গাছে মৌ,', 'bees in the pomegranate tree.'], ['এত ডাকি তবু কথা', 'I call and call, and still'], ['কও না কেন বউ?', 'why won’t you talk to me, little bride?']] },
+  { k: 'mama', bn: 'তাই তাই তাই', en: 'Off to Uncle’s house', by: ['লোকছড়া', 'Folk rhyme'], pic: 'cow', lines: [['তাই তাই তাই,', 'Tai, tai, tai,'], ['মামা বাড়ি যাই।', 'off to Uncle’s house we go.'], ['মামা দিল দুধ-ভাত,', 'Uncle gave us milk and rice,'], ['পেট ভরে খাই।', 'we eat until we’re full.'], ['মামি এল লাঠি নিয়ে,', 'Auntie came with a stick,'], ['পালাই পালাই।', 'run away, run away!']] },
+  { k: 'nodi', bn: 'আমাদের ছোটো নদী', en: 'Our little river', by: ['রবীন্দ্রনাথ ঠাকুর', 'Rabindranath Tagore'], pic: null, river: 1, lines: [['আমাদের ছোটো নদী চলে বাঁকে বাঁকে,', 'Our little river runs bend after bend,'], ['বৈশাখ মাসে তার হাঁটু জল থাকে।', 'in the month of Boishakh it is only knee-deep.'], ['পার হয়ে যায় গরু, পার হয় গাড়ি,', 'Cows walk across it, carts roll across it,'], ['দুই ধার উঁচু তার, ঢালু তার পাড়ি।', 'its two banks are high and its sides slope down.']] },
+  { k: 'ojogor', bn: 'অ-য় অজগর', en: 'অ is for python', by: ['যোগীন্দ্রনাথ সরকার', 'Jogindranath Sarkar'], pic: 'mango', lines: [['অ-য় অজগর আসছে তেড়ে।', 'অ, the python, is coming at a charge.'], ['আ-য় আমটি আমি খাব পেড়ে।', 'আ, the mango, I will pick it and eat it.'], ['ই-য় ইঁদুরছানা ভয়ে মরে।', 'ই, the baby mouse, is scared stiff.'], ['ঈ-য় ঈগল পাখি পাছে ধরে।', 'ঈ, the eagle might catch him.'], ['উ-য় উট চলেছে মুখটি তুলে।', 'উ, the camel walks with its nose in the air.']] },
+];
 
 // The four who teach. Everything here can be changed in the maker.
 export const CAST = [
-  { kind: 'golla', eyes: 'round', hat: 'none', mood: 'cheeky', name: 'Golla', bn: 'গোল্লা', line: 'Turns its face away when you type a password. Laughs at its own jokes.', says: 'Again! Again!' },
-  { kind: 'chomchom', eyes: 'big', hat: 'flower', mood: 'shy', name: 'Chompa', bn: 'চম্পা', line: 'Looks away when you come close. Never tells anyone how often you got it wrong.', says: 'Oh. You are back.' },
-  { kind: 'malai', eyes: 'sleepy', hat: 'cap', mood: 'sleepy', name: 'Moyna', bn: 'ময়না', line: 'Falls asleep after four quiet seconds. Good for people who need a push.', says: 'Five more minutes.' },
-  { kind: 'kalojam', eyes: 'round', hat: 'glasses', mood: 'strict', name: 'Kalu Sir', bn: 'কালু স্যার', line: 'Leans back, taps in its syrup. Says well done about once a week, and means it.', says: 'From the beginning, please.' },
+  { kind: 'golla', eyes: 'round', hat: 'none', mood: 'cheeky', name: 'Golla', bn: 'গোল্লা', line: ['হাসিখুশি। খুশি হলে লাফায়, নিজের কথায় নিজেই হাসে।', 'Cheerful. Bounces when it is pleased and laughs at its own jokes.'] },
+  { kind: 'chomchom', eyes: 'big', hat: 'flower', mood: 'shy', name: 'Chompa', bn: 'চম্পা', line: ['লাজুক। কাছে গেলে মুখ ফিরিয়ে নেয়, কিন্তু সব মনে রাখে।', 'Shy. Turns away when you come close, but remembers everything.'] },
+  { kind: 'malai', eyes: 'sleepy', hat: 'cap', mood: 'sleepy', name: 'Moyna', bn: 'ময়না', line: ['ঘুমকাতুরে। চুপ থাকলে ঘুমিয়ে পড়ে। একটা টোকা দিলেই জেগে ওঠে।', 'Sleepy. Nods off when it is quiet. One tap wakes it up.'] },
+  { kind: 'kalojam', eyes: 'round', hat: 'glasses', mood: 'strict', name: 'Kalu Sir', bn: 'কালু স্যার', line: ['গম্ভীর। হেলান দিয়ে বসে থাকে, ঠিক হলে মাথা নাড়ে।', 'Serious. Sits back and nods when you get it right.'] },
 ];
 
-// What it says. Keys are what just happened.
+// What it says. Each line is [Bangla, English]. {w} is a Bangla word, {e} its English.
 export const LINES = {
-  cheeky: { hi: 'Hello, I am {n}. I am made of milk and syrup.', yes: ['Mmm. More.', 'Yes! That one!', 'You are good at this.', 'I could eat all day.'], no: ['Pfft! That is {w}.', 'Nice try. That was {w}.'], bored: 'Hello? I am still here.', poke: ['Hee! Stop it.', 'That tickles.', 'Again!'] },
-  shy: { hi: 'Oh. Hello. I am {n}.', yes: ['Thank you.', 'That was lovely.', 'You remembered.'], no: ['Sorry, that was {w}.', 'Nearly. That is {w}.'], bored: 'Are you still there?', poke: ['Oh!', 'Please warn me.'] },
-  sleepy: { hi: 'Mm. I am {n}. Is it morning?', yes: ['Mm. Good.', 'Yes. Can I sleep now?', 'Tasty.'], no: ['No. {w}. I think.', 'That was {w}. Yawn.'], bored: 'Zzz.', poke: ['What? I was awake.', 'Five more minutes.'] },
-  strict: { hi: 'I am {n}. Sit up straight.', yes: ['Correct.', 'Good. Next.', 'As it should be.'], no: ['No. That is {w}.', 'We have been over this. {w}.'], bored: 'I have other students.', poke: ['Do not do that.', 'Hands on the desk.'] },
+  cheeky: { hi: ['হ্যালো! আমি {n}। চলো খেলি!', 'Hello! I am {n}. Let’s play!'], yes: [['দারুণ!', 'Brilliant!'], ['ঠিক! খুব ভালো!', 'Yes! Well done!'], ['ইয়াম! আরও দাও!', 'Yum! More!'], ['বাহ্! তুমি তো পারো!', 'Wow, you know this!']], no: [['উঁহু, এটা {w}।', 'Not that one. This is {w}.'], ['আরেকবার দেখো। এটা {w}।', 'Look again. This is {w}.']], bored: ['কই গেলে? আমি তো এখানেই!', 'Where did you go? I am still here!'], poke: [['হি হি! কাতুকুতু!', 'Hee hee! That tickles!'], ['আবার! আবার!', 'Again! Again!'], ['উফ্! আস্তে!', 'Ooh! Gently!']] },
+  shy: { hi: ['ও, হ্যালো। আমি {n}।', 'Oh. Hello. I am {n}.'], yes: [['ধন্যবাদ।', 'Thank you.'], ['খুব সুন্দর।', 'That was lovely.'], ['তুমি মনে রেখেছ!', 'You remembered!']], no: [['না, এটা {w}।', 'No, this is {w}.'], ['প্রায় হয়েছে। এটা {w}।', 'Nearly. This is {w}.']], bored: ['তুমি কি আছ?', 'Are you still there?'], poke: [['ওমা!', 'Oh!'], ['আগে বলবে তো!', 'Please warn me!']] },
+  sleepy: { hi: ['হুঁ... আমি {n}। সকাল হলো?', 'Mm. I am {n}. Is it morning?'], yes: [['হুঁ, ঠিক।', 'Mm. Right.'], ['ভালো। এবার একটু ঘুমাই?', 'Good. Can I sleep now?'], ['মজা।', 'Tasty.']], no: [['উঁহু, এটা {w}।', 'No, this is {w}.'], ['এটা তো {w}। হাই...', 'That is {w}. Yawn.']], bored: ['ঘুম পাচ্ছে...', 'Getting sleepy...'], poke: [['কী? আমি তো জেগেই আছি!', 'What? I was awake!'], ['আর পাঁচ মিনিট...', 'Five more minutes...']] },
+  strict: { hi: ['আমি {n}। সোজা হয়ে বসো।', 'I am {n}. Sit up straight.'], yes: [['ঠিক।', 'Correct.'], ['ভালো। পরেরটা।', 'Good. Next.'], ['একদম ঠিক।', 'Exactly right.']], no: [['না। এটা {w}।', 'No. This is {w}.'], ['আবার দেখো। এটা {w}।', 'Look again. This is {w}.']], bored: ['আমি অপেক্ষা করছি।', 'I am waiting.'], poke: [['এভাবে না।', 'Not like that.'], ['হাত গুটিয়ে বসো।', 'Hands in your lap.']] },
 };
-export const PLANS = [['handi', 'A taste', 0, 0, 'One lesson a day, for as long as you like', ['38 letters to press', '45 first words', 'One character']], ['half', 'Half a kilo', 7, 5, 'For one person who means it', ['Every lesson, any time', '2,400 words', 'Make your own characters', 'Works without internet']], ['kilo', 'One kilo', 12, 9, 'For a family, up to five at once', ['Everything in half a kilo', 'Five pots, five tempers', 'Words for grandparents', 'A printed letter chart by post']]];
+
+// For the grown-ups only. [key, name bn, name en, taka a month, pounds a month, who for bn, en, what bn[], en[]]
+export const PLANS = [
+  ['handi', 'এক হাঁড়ি', 'One pot', 0, 0, 'প্রতিদিন একটা খেলা, যতদিন খুশি', 'One game a day, for as long as you like', ['৫০টা অক্ষর', '১ থেকে ১০', 'একটা মিষ্টি শিক্ষক'], ['All 50 letters', 'Numbers 1 to 10', 'One sweet teacher']],
+  ['family', 'পরিবারের হাঁড়ি', 'Family pot', 249, 3, 'তিনটে শিশু পর্যন্ত, আলাদা আলাদা অগ্রগতি', 'Up to three children, each with their own progress', ['সব খেলা, যখন খুশি', 'সব ছড়া আর ছবি', 'নিজের মিষ্টি বানানো', 'ইন্টারনেট ছাড়াও চলে'], ['Every game, any time', 'Every rhyme and picture', 'Make your own sweets', 'Works without internet']],
+  ['school', 'স্কুলের হাঁড়ি', 'Classroom pot', 1490, 18, 'কিন্ডারগার্টেন আর প্রাক-প্রাথমিক ক্লাসের জন্য', 'For kindergarten and pre-school classes', ['৩০ জন শিশু', 'বড় পর্দায় দেখানো যায়', 'শিক্ষকের জন্য সাপ্তাহিক হিসাব'], ['30 children', 'Works on a big screen', 'A weekly report for the teacher']],
+];

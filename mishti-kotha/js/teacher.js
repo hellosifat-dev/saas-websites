@@ -1,21 +1,32 @@
-// The visitor's own teacher, the night pot in the footer and the menu: the same on every page.
-import { $, $$, pick, babble, reduced, esc } from './core.js';
+// The child's own teacher, the night pot in the footer and the menu: the same on every page.
+import { $, $$, pick, babble, reduced, esc, T, ui, speak } from './core.js';
 import { Stage, mine } from './stage.js';
 import { LINES } from './data.js';
 export const stage = new Stage();
 export const spec = mine();
-export const line = (k, o = {}) => { const l = LINES[spec.mood][k]; return (Array.isArray(l) ? pick(l) : l).replace('{n}', esc(spec.name || 'Golla')).replace('{w}', o.w || ''); };
+/** A line for the current temper: returns [bn, en] with the teacher's name and the word filled in. w is Bangla, e its English. */
+export const line = (k, o = {}) => { const l = LINES[spec.mood][k], p = Array.isArray(l[0]) ? pick(l) : l, n = esc(spec.name || 'Golla'); return [p[0].replace('{n}', n).replace('{w}', o.w ? `<b lang="bn">${o.w}</b>` : ''), p[1].replace('{n}', n).replace('{w}', o.w ? `<b lang="bn">${o.w}</b>${o.e ? ` (${esc(o.e)})` : ''}` : '')]; };
 export let me = null;
 const bub = $('#bubble'); let bt;
-/** Say something in the bubble. The text is ours or already escaped. */
-export function say(html, then) { if (!bub) return; bub.innerHTML = `<span>${html}</span>`; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); const t = bub.textContent; babble(t); me?.w.talk(Math.min(1.8, 0.35 + t.length * 0.035)); clearTimeout(bt); if (then) bt = setTimeout(then, 2600); }
+/**
+ * Say something in the bubble and out loud. t is [bn, en] or one string of trusted html.
+ * In Bangla the whole line is spoken; in English only the Bangla words in it are, so the child hears how they sound.
+ */
+export function say(t, then) {
+  const html = Array.isArray(t) ? T(t[0], t[1]) : t; if (bub) { bub.dataset.t = Array.isArray(t) ? JSON.stringify(t) : ''; bub.innerHTML = `<span>${html}</span>`; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); }
+  const tmp = document.createElement('div'); tmp.innerHTML = html; const words = ui === 'bn' ? tmp.textContent : $$('[lang="bn"]', tmp).map((e) => e.textContent).join('। ');
+  const spoken = words.trim() ? speak(words) : Promise.resolve(false); spoken.then((ok) => { if (!ok && bub) babble(tmp.textContent); });
+  me?.w.talk(Math.min(2.4, 0.4 + tmp.textContent.length * 0.05)); clearTimeout(bt); if (then) bt = setTimeout(then, 2600); return spoken;
+}
+// the bubble keeps its words when the language changes
+addEventListener('ui', () => { if (bub && bub.dataset.t) bub.innerHTML = `<span>${T(...JSON.parse(bub.dataset.t))}</span>`; });
 
 export function start(slot) {
   if (!stage.ok) return null; const el = $(slot), f = $('#f-pot'), m = $('#m-slot'), np = f && stage.pot(f, { night: true }); me = stage.add(spec, el); me.home = el;
   addEventListener('menu', (e) => { if (e.detail) { me.before = me.slot; stage.only = me; me.eye = null; me.slot = m; me.snap(); me.w.pokeSq(1.2); me.w.feel('happy', 'wave', 2.2); } else if (me.before) { const b = me.before; me.before = null; setTimeout(() => { stage.only = null; me.slot = b; me.snap(); }, reduced ? 0 : 420); } });
   if (f) { // it goes to bed when you reach the bottom of a page, and gets up again when you leave
     let bed = false; stage.hooks.push(() => { if (me.before || me.busy) return; const r = f.getBoundingClientRect(), now = performance.now(), b = r.top + r.height * 0.45 < innerHeight; if (b !== bed) { bed = me.bed = b; me.eye = null; me.w.keep = b ? 'rim' : null; me.go(b ? f : me.next?.() || me.home, 0.6); if (!b) me.w.wake(); } const deep = bed && !me.j && now > (me.up || 0); np.want = bed && !deep ? 1 : 0; np.hat = deep; me.sink = deep ? 0.36 : 0; if (deep && now > (me.up || 0) + 900) me.w.idle = Math.max(me.w.idle, 99); });
-    $('#f-hit').addEventListener('click', () => { me.up = performance.now() + 2600; me.w.wake(); me.w.feel('wow', 'up', 1.2); np.wob = 1; });
+    $('#f-hit').addEventListener('click', () => { me.up = performance.now() + 2600; me.w.wake(); me.w.feel('wow', 'up', 1.2); np.wob = 1; say(['শুভ রাত্রি!', 'Good night! <b lang="bn">শুভ রাত্রি</b>']); });
   }
   return me;
 }

@@ -1,26 +1,30 @@
 # Mishti Kotha
 
-A fictional app for learning Bangla. The teacher is a sweet with a temper: it watches you, gets hungry, gets bored, falls asleep, and covers its eyes when you type a password.
+A Bangla play app for children from two to ten, in Bangladesh and abroad. The teacher is Golla, a rosogolla in a clay pot. It asks for fruit, counts sweets aloud, reads rhymes and shows where a letter went wrong. There are no prices, links or forms where children play. Those are behind a door for grown-ups.
 
 **Live:** https://mishti-kotha.sifat.codes/
 
 ![Home page](preview.jpg)
 
-## What you can do
+## What children can do
 
-- **Feed it words.** Drag or tap a word into its mouth. The right one makes it jump, the wrong one comes back out. Shake the phone for new words.
-- **Write in syrup.** Trace a letter on the slate. It compares your writing with the letter and colours the part you forgot.
-- **Skip a day.** Scroll through seven clay cups with the days of the week. One has fallen over, and the teacher jumps past it.
-- **Pick a temper.** Cheeky, shy, sleepy or strict. The one you choose teaches on every page.
-- **Lesson one** (`lesson.html`): ten questions of five kinds, about three minutes, with a result at the end.
-- **Letters** (`letters.html`): 38 letters in carved moulds that fill up as you write them.
-- **Words** (`words.html`): 45 words in five sweet boxes, with search and a way to hide the English.
-- **Make a teacher** (`maker.html`): six sweets, four kinds of eyes, five things for its head, four tempers and a name. Keep it, save it as a picture or share it as a link.
-- **Price** (`price.html`): your teacher jumps on the box you choose, and the family counter works out the cheaper one.
+- **Feed Golla** (home page): it asks for a fruit by name. Drag the right picture into its mouth. Shake the phone for new fruit.
+- **Letters** (`letters.html`): all 11 vowels and 39 consonants. Each one has a word and a picture (অ-তে অজগর), is read aloud, and is traced with a finger on a slate. A good trace fills its carved mould.
+- **Numbers** (`numbers.html`): ১ to ১০. Golla asks for a number of sweets, and counts each one aloud as it goes into the pot.
+- **Pictures** (`words.html`): 12 animals, 10 fruits and 8 colours with real photographs. Tap one to hear its name, or play find-it: Golla says a name and you tap the right picture.
+- **Rhymes** (`rhymes.html`): five rhymes. Each line lights up as it is read, and can be read slowly.
+- **Game** (`lesson.html`): ten short rounds of feeding, finding, counting, letters and colours.
+- **Make a sweet** (`maker.html`): pick a sweet, eyes, a hat, a temper and a name. It becomes the teacher on every page.
+
+## For grown-ups
+
+`parents.html` opens after a small sum. It shows what has been learnt on this device, the settings (language of the page, sound, voice speed, whether the device has a Bangla voice) and the prices. Everything is kept in the browser, nothing is sent anywhere.
+
+The page text can be Bangla or English (the button in the header). What Golla says is always Bangla.
 
 ## How it is made
 
-Plain HTML, CSS and JavaScript modules, no build step. `js/skin.js` has the light and the materials: milk sponge, syrup, fired clay. Their pores and finger marks are small pictures in `img/skin`, all made in code. `js/sweet.js` makes the characters from simple shapes in code and gives them their moods. `js/stage.js` draws them in one see-through canvas over the page: each stands in an ordinary element, so the layout decides where it goes. `js/trace.js` is the slate. Spoken Bangla uses the voice of the device, if it has one. Without 3D graphics the page shows still pictures instead.
+Plain HTML, CSS and JavaScript modules, no build step. `js/skin.js` has the light and the materials: milk sponge, syrup, fired clay. `js/sweet.js` makes the characters from simple shapes in code and gives them their moods. `js/stage.js` draws them in one see-through canvas over the page: each stands in an ordinary element, so the layout decides where it goes. `js/trace.js` is the slate. `js/data.js` holds the letters, words, pictures and rhymes. Speech uses the device's own Bangla voice (`speechSynthesis`); without one, every game still works, silently, and the parents' page says how to add one. Without 3D graphics the page shows still pictures instead.
 
 Open `index.html` through any static server, for example `npx serve`.
 
@@ -29,5 +33,32 @@ Open `index.html` through any static server, for example `npx serve`.
 - [three.js](https://threejs.org/) r187, MIT, in `vendor/`
 - Fonts: Atma and Mina, SIL Open Font License, from Google Fonts
 - Studio lighting: "Brown Photostudio 02" HDRI from [Poly Haven](https://polyhaven.com), CC0, in `img/light/`
+- Rhymes: "আয় আয় চাঁদ মামা", "আতা গাছে তোতা পাখি" and "তাই তাই তাই" are traditional folk rhymes. "আমাদের ছোটো নদী" is by Rabindranath Tagore (1913, public domain). "অ-য় অজগর আসছে তেড়ে" is by Jogindranath Sarkar, from *Hasikhushi* (1897, public domain).
+- Photographs in `img/pic/`, from [Unsplash](https://unsplash.com), free under the Unsplash licence, cropped and made smaller:
 
-The app, its address and its prices are invented. The forms send nothing. MIT licence. Website by [Sifat Ahmed](https://sifat.codes/).
+| Picture | Photographer | Photo |
+| --- | --- | --- |
+| cat | Manja Vitolic | [unsplash.com/photos/gKXKBY-C-Dk](https://unsplash.com/photos/gKXKBY-C-Dk) |
+| dog | Victor G | [unsplash.com/photos/N04FIfHhv_k](https://unsplash.com/photos/N04FIfHhv_k) |
+| cow | Screenroad | [unsplash.com/photos/FquDp5N1Gw0](https://unsplash.com/photos/FquDp5N1Gw0) |
+| goat | Strvnge Films | [unsplash.com/photos/P_SSMIgqjY0](https://unsplash.com/photos/P_SSMIgqjY0) |
+| duck | Christian Bowen | [unsplash.com/photos/QKUN1xjwDQA](https://unsplash.com/photos/QKUN1xjwDQA) |
+| hen | James Wainscoat | [unsplash.com/photos/yEW23jxVsNI](https://unsplash.com/photos/yEW23jxVsNI) |
+| fish | zhengtao tang | [unsplash.com/photos/V7SKRhXskv8](https://unsplash.com/photos/V7SKRhXskv8) |
+| parrot | Zdeněk Macháček | [unsplash.com/photos/OlKkCmToXEs](https://unsplash.com/photos/OlKkCmToXEs) |
+| elephant | Nam Anh | [unsplash.com/photos/QJbyG6O0ick](https://unsplash.com/photos/QJbyG6O0ick) |
+| tiger | Rishabh Pandoh | [unsplash.com/photos/-iZV3CqT7LM](https://unsplash.com/photos/-iZV3CqT7LM) |
+| butterfly | Fleur | [unsplash.com/photos/SE2zTdS1MNo](https://unsplash.com/photos/SE2zTdS1MNo) |
+| frog | Jack Hamilton | [unsplash.com/photos/EP_OHkgn1JI](https://unsplash.com/photos/EP_OHkgn1JI) |
+| mango | Becky Mattson | [unsplash.com/photos/7iLlgS5o09c](https://unsplash.com/photos/7iLlgS5o09c) |
+| banana | Mockup Graphics | [unsplash.com/photos/Kl3467edwsE](https://unsplash.com/photos/Kl3467edwsE) |
+| jackfruit | Rakeem Burrell | [unsplash.com/photos/zEI8yxd_ktY](https://unsplash.com/photos/zEI8yxd_ktY) |
+| lychee | 大侠 郭 | [unsplash.com/photos/A8iExcTLgzs](https://unsplash.com/photos/A8iExcTLgzs) |
+| guava | VD Photography | [unsplash.com/photos/oPiT4nceNdw](https://unsplash.com/photos/oPiT4nceNdw) |
+| apple | Amit Lahav | [unsplash.com/photos/rxN2MRdFJVg](https://unsplash.com/photos/rxN2MRdFJVg) |
+| orange | Mae Mu | [unsplash.com/photos/U1iYwZ8Dx7k](https://unsplash.com/photos/U1iYwZ8Dx7k) |
+| pineapple | Fernando Andrade | [unsplash.com/photos/nAOZCYcLND8](https://unsplash.com/photos/nAOZCYcLND8) |
+| watermelon | Art Rachen | [unsplash.com/photos/izi5AnlbRIA](https://unsplash.com/photos/izi5AnlbRIA) |
+| grapes | Kiran CK | [unsplash.com/photos/RdI-YMBLhNY](https://unsplash.com/photos/RdI-YMBLhNY) |
+
+The app, its address and its prices are invented. Nothing on it takes payment. MIT licence for the code; the photographs keep their own licence. Website by [Sifat Ahmed](https://sifat.codes/).
