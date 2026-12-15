@@ -1,7 +1,7 @@
 // One to ten: put sweets in the pot one by one and the teacher counts them out loud.
-import { $, $$, store, speak, blip, reduced, T, wait } from './core.js';
-import { stage, me, start, say, poke } from './teacher.js';
-import { NUMS } from './data.js';
+import { $, $$, store, speak, blip, reduced, T, wait } from './core.js?v=k1';
+import { stage, me, start, say, poke } from './teacher.js?v=k1';
+import { NUMS } from './data.js?v=k1';
 const potEl = $('#pot'), pot = stage.ok ? stage.pot(potEl) : null; start('#s-num');
 const tray = $('#tray'), pick = $$('#pick button'); let n = 3, got = 0, busy = false;
 const done = new Set(store.get('numbers', []));

@@ -1,7 +1,7 @@
 // The child's own teacher, the night pot in the footer and the menu: the same on every page.
-import { $, $$, pick, babble, reduced, esc, T, ui, speak } from './core.js';
-import { Stage, mine } from './stage.js';
-import { LINES } from './data.js';
+import { $, $$, pick, babble, reduced, esc, T, ui, speak } from './core.js?v=k1';
+import { Stage, mine } from './stage.js?v=k1';
+import { LINES } from './data.js?v=k1';
 export const stage = new Stage();
 export const spec = mine();
 /** A line for the current temper: returns [bn, en] with the teacher's name and the word filled in. w is Bangla, e its English. */

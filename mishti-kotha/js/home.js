@@ -1,8 +1,8 @@
 // Home: feed it the fruit it asks for, pick a plate, write a letter, pick a friend, and the grown-ups' door.
-import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak } from './core.js';
-import { stage, spec, me, start, say, line, poke } from './teacher.js';
-import { CAST, LETTERS, FRUITS, readOut } from './data.js';
-import { Trace } from './trace.js';
+import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak } from './core.js?v=k1';
+import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k1';
+import { CAST, LETTERS, FRUITS, readOut } from './data.js?v=k1';
+import { Trace } from './trace.js?v=k1';
 
 /* ---------- the pot, and the opening: the lid lifts off and out it comes ---------- */
 const hero = $('#s-hero'), hp = stage.ok ? stage.pot(hero) : null; start('#s-hero'); if (me) me.home = hero;
@@ -58,4 +58,4 @@ const here = () => { const c = innerHeight * 0.55; for (const [s, f] of spots) {
 if (me) { me.next = here; stage.hooks.push(() => { if (me.before || me.bed) return; const s = here(); if (s !== me.slot) { me.eye = null; me.go(s, 0.8); if (s === door) me.w.feel('think', 'chin', 1.6); } }); }
 
 /* ---------- an unattended tour ---------- */
-if (isReel) import('./reel.js').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
+if (isReel) import('./reel.js?v=k1').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));

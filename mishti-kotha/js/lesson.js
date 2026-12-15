@@ -1,7 +1,7 @@
 // The feeding game. Ten little rounds of five kinds. A wrong answer is never the end: try again until it is right.
-import { $, $$, reduced, blip, speak, store, shuffle, pick, T } from './core.js';
-import { me, start, say, line, poke, spec } from './teacher.js';
-import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js';
+import { $, $$, reduced, blip, speak, store, shuffle, pick, T } from './core.js?v=k1';
+import { me, start, say, line, poke, spec } from './teacher.js?v=k1';
+import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k1';
 start('#s-lesson');
 const q = $('#q'), jar = $('#jar'), bn = (s) => `<b lang="bn">${s}</b>`, few = (a, w, k = 3) => shuffle([w, ...shuffle(a.filter((x) => x !== w)).slice(0, k - 1)]);
 const withPic = LETTERS.filter((l) => l.pic && !l.pic.includes('golla') && l.ch !== 'ঙ');

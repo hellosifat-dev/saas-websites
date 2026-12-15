@@ -1,8 +1,8 @@
 // Every letter has a mould. Hear it, see its word, write it, and the mould fills.
-import { $, $$, store, speak, blip, reduced, T } from './core.js';
-import { me, start, poke, say } from './teacher.js';
-import { LETTERS, readOut } from './data.js';
-import { Trace } from './trace.js';
+import { $, $$, store, speak, blip, reduced, T } from './core.js?v=k1';
+import { me, start, poke, say } from './teacher.js?v=k1';
+import { LETTERS, readOut } from './data.js?v=k1';
+import { Trace } from './trace.js?v=k1';
 start('#s-let');
 const full = new Set(store.get('letters', []).filter((c) => LETTERS.some((l) => l.ch === c))), all = $$('.mould'), ex = $('#ex'); let cur;
 const tell = (t) => ($('#sl-say').textContent = Array.isArray(t) ? T(...t) : t);

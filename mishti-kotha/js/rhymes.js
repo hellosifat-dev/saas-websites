@@ -1,7 +1,7 @@
 // The rhyme book: one rhyme at a time, read aloud line by line while the line lights up.
-import { $, $$, speak, hush, store, wait, reduced, T } from './core.js';
-import { me, start, say, poke } from './teacher.js';
-import { RHYMES } from './data.js';
+import { $, $$, speak, hush, store, wait, reduced, T } from './core.js?v=k1';
+import { me, start, say, poke } from './teacher.js?v=k1';
+import { RHYMES } from './data.js?v=k1';
 start('#s-rhy');
 const list = $$('#list button'), verse = $('#verse'), read = $('#read'), slow = $('#slow'), pic = $('#rpic'); let cur = RHYMES[0], run = 0;
 const done = new Set(store.get('rhymes', []));

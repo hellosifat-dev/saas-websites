@@ -1,9 +1,9 @@
 // One see-through canvas over the page. Sweets stand in slots, which are ordinary elements, so the layout decides where they go.
 import * as THREE from '../vendor/three.min.js';
-import { Sweet, pot as makePot } from './sweet.js';
-import { DEFAULT } from './kinds.js';
-import { studio } from './skin.js';
-import { store, reduced, clamp, blip } from './core.js';
+import { Sweet, pot as makePot } from './sweet.js?v=k1';
+import { DEFAULT } from './kinds.js?v=k1';
+import { studio } from './skin.js?v=k1';
+import { store, reduced, clamp, blip } from './core.js?v=k1';
 const U = 100, lerp = (a, b, k) => a + (b - a) * k;
 export const mine = () => ({ ...DEFAULT, ...store.get('teacher', {}) });
 
