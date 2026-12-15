@@ -28,5 +28,6 @@ Open `index.html` through any static server, for example `npx serve`.
 
 - [three.js](https://threejs.org/) r187, MIT, in `vendor/`
 - Fonts: Atma and Mina, SIL Open Font License, from Google Fonts
+- Studio lighting: "Brown Photostudio 02" HDRI from [Poly Haven](https://polyhaven.com), CC0, in `img/light/`
 
 The app, its address and its prices are invented. The forms send nothing. MIT licence. Website by [Sifat Ahmed](https://sifat.codes/).
