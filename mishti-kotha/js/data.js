@@ -18,10 +18,10 @@ export const DAYS = [['শনিবার', 'shonibar', 'Saturday', 'The Bangla 
 
 // The four who teach. Everything here can be changed in the maker.
 export const CAST = [
-  { kind: 'golla', eyes: 'round', hat: 'none', mood: 'cheeky', name: 'Golla', bn: 'গোল্লা', line: 'Peeks between its fingers when you type a password. Laughs at its own jokes.', says: 'Again! Again!' },
+  { kind: 'golla', eyes: 'round', hat: 'none', mood: 'cheeky', name: 'Golla', bn: 'গোল্লা', line: 'Turns its face away when you type a password. Laughs at its own jokes.', says: 'Again! Again!' },
   { kind: 'chomchom', eyes: 'big', hat: 'flower', mood: 'shy', name: 'Chompa', bn: 'চম্পা', line: 'Looks away when you come close. Never tells anyone how often you got it wrong.', says: 'Oh. You are back.' },
   { kind: 'malai', eyes: 'sleepy', hat: 'cap', mood: 'sleepy', name: 'Moyna', bn: 'ময়না', line: 'Falls asleep after four quiet seconds. Good for people who need a push.', says: 'Five more minutes.' },
-  { kind: 'kalojam', eyes: 'round', hat: 'glasses', mood: 'strict', name: 'Kalu Sir', bn: 'কালু স্যার', line: 'Arms crossed, foot tapping. Says well done about once a week, and means it.', says: 'From the beginning, please.' },
+  { kind: 'kalojam', eyes: 'round', hat: 'glasses', mood: 'strict', name: 'Kalu Sir', bn: 'কালু স্যার', line: 'Leans back, taps in its syrup. Says well done about once a week, and means it.', says: 'From the beginning, please.' },
 ];
 
 // What it says. Keys are what just happened.

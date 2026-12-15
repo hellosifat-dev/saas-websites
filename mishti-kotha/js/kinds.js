@@ -10,10 +10,10 @@ export const KINDS = {
 export const EYES = { round: { r: 0.25, gap: 0.33, pup: 0.62 }, big: { r: 0.33, gap: 0.39, pup: 0.66 }, sleepy: { r: 0.27, gap: 0.35, pup: 0.6, lid: 0.3 }, one: { r: 0.4, gap: 0, pup: 0.6, up: 0.3, low: -0.15 } };
 export const HATS = ['none', 'flower', 'gamcha', 'topor', 'glasses', 'cap'];
 export const MOODS = {
-  cheeky: { name: 'Cheeky', bore: 7, energy: 1.15, smile: 0.75, brow: 0.2, peek: 1, note: 'Peeks between its fingers.' },
+  cheeky: { name: 'Cheeky', bore: 7, energy: 1.15, smile: 0.75, brow: 0.2, peek: 1, note: 'Turns its face away.' },
   shy: { name: 'Shy', bore: 11, energy: 0.85, smile: 0.35, brow: 0.35, blush: 0.6, away: 1, note: 'Looks away when you come close.' },
   sleepy: { name: 'Sleepy', bore: 3.4, energy: 0.6, smile: 0.3, brow: 0, lid: 0.34, note: 'Falls asleep if you are slow.' },
-  strict: { name: 'Strict', bore: 14, energy: 1, smile: 0.12, brow: -0.5, tap: 1, note: 'Waits with its arms crossed.' },
+  strict: { name: 'Strict', bore: 14, energy: 1, smile: 0.12, brow: -0.5, tap: 1, note: 'Waits very still, leaning back.' },
 };
 export const DEFAULT = { kind: 'golla', eyes: 'round', hat: 'none', mood: 'cheeky', name: 'Golla' };
 
