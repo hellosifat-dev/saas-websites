@@ -1,8 +1,12 @@
 // Home: feed it the fruit it asks for, pick a plate, write a letter, pick a friend, and the grown-ups' door.
-import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak } from './core.js?v=k1';
-import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k1';
-import { CAST, LETTERS, FRUITS, readOut } from './data.js?v=k1';
-import { Trace } from './trace.js?v=k1';
+import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak } from './core.js?v=k2';
+import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k2';
+import { CAST, LETTERS, FRUITS, readOut } from './data.js?v=k2';
+import { Trace } from './trace.js?v=k2';
+import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k2';
+import { voices } from './core.js?v=k2';
+// the request shows its fruit too, for the youngest and for devices with no Bangla voice
+const hintPic = () => (ageKey() === 's' || !voices().bn ? want.img : null);
 
 /* ---------- the pot, and the opening: the lid lifts off and out it comes ---------- */
 const hero = $('#s-hero'), hp = stage.ok ? stage.pot(hero) : null; start('#s-hero'); if (me) me.home = hero;
@@ -12,14 +16,14 @@ if (hp && first && !reduced) { hp.open = 0; hp.want = 0; me.sink = me.sk = 1.6; 
 const box = $('#bites'), bites = $$('.bite', box), out = $('#eaten'), known = new Map(); let want, lot = [], busy = false, heard = false;
 const mouth = () => (me && me.scr ? { x: me.scr.x, y: me.scr.y + me.scr.r * 0.1, r: me.scr.r } : (() => { const r = hero.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height * 0.35, r: r.width / 4 }; })());
 const asks = (w) => [`${pick(['আমাকে', 'এবার', 'এখন'])} <b lang="bn">${w.bn}</b> দাও!`, `${pick(['Give me', 'Now I want', 'Next,'])} <b lang="bn">${w.bn}</b>!`];
-const ask = () => { const left = lot.filter((w) => !known.has(w.k)); want = pick(left.length ? left : lot); say(asks(want)); };
+const ask = () => { const left = lot.filter((w) => !known.has(w.k)); want = pick(left.length ? left : lot); say(asks(want), null, hintPic()); };
 function deal(keep) { lot = keep ? ['mango', 'banana', 'lychee', 'apple', 'guava', 'orange'].map((k) => FRUITS.find((w) => w.k === k)) : shuffle(FRUITS).slice(0, 6); bites.forEach((b, i) => { const w = (b.w = lot[i]); b.dataset.k = w.k; b.innerHTML = `<img src="${w.img}" alt="" width="640" height="640"><span lang="bn">${w.bn}</span><small>${w.en}</small>`; b.setAttribute('aria-label', `${w.bn}, ${w.en}`); b.classList.remove('gone', 'fly', 'back', 'held'); b.style.translate = b.style.scale = ''; }); }
 async function eat(b) {
   if (busy) return; busy = true; const w = b.w, m = mouth(), r = b.getBoundingClientRect(), [tx, ty] = (b.style.translate || '0px 0px').split(' ').map(parseFloat); b.classList.remove('held', 'back'); b.classList.add('fly'); b.style.translate = `${(tx || 0) + m.x - (r.left + r.width / 2)}px ${(ty || 0) + m.y + m.r * 0.15 - (r.top + r.height / 2)}px`; b.style.scale = 0.3; if (me) { me.w.want = null; me.w.feel('chew', 'rest', 0.9); }
   await new Promise((go) => setTimeout(go, reduced ? 60 : 420));
   const ok = w.k === want.k;
-  if (ok) { known.set(w.k, w); b.classList.add('gone'); me?.w.feel('happy', 'up', 1.5); if (me && !reduced && spec.mood !== 'sleepy') me.w.spin = Math.PI * 2; blip([520, 660, 880], 0.08); const n = known.size, y = line('yes'); say(n === 3 ? ['তিনটে ফল! পেট ভরে আসছে।', 'Three fruits! I am getting full.'] : [`${y[0]} <b lang="bn">${w.bn}</b>!`, `${y[1]} <b lang="bn">${w.bn}</b>, ${esc(w.en)}.`]); out.innerHTML = `${T('খেয়েছে', 'Eaten')}: ${[...known.values()].map((k) => `<span lang="bn">${k.bn}</span>`).join(' · ')}`; store.set('fed', [...new Set([...store.get('fed', []), w.k])]); setTimeout(() => { if (known.size >= lot.length) { known.clear(); deal(); } busy = false; ask(); }, 2300); }
-  else { me?.w.feel('spit', 'rim', 1); me?.w.pokeSq(-1); blip([220, 160], 0.12, 'square'); b.classList.remove('fly'); b.classList.add('back'); b.style.scale = ''; b.style.translate = ''; say(line('no', { w: w.bn, e: w.en }), () => say(asks(want))); setTimeout(() => { b.classList.remove('back'); busy = false; }, 520); }
+  if (ok) { known.set(w.k, w); b.classList.add('gone'); me?.w.feel('happy', 'up', 1.5); if (me && !reduced && spec.mood !== 'sleepy') me.w.spin = Math.PI * 2; blip([520, 660, 880], 0.08); const n = known.size, y = line('yes'); say(n === 3 ? ['তিনটে ফল! পেট ভরে আসছে।', 'Three fruits! I am getting full.'] : [`${y[0]} <b lang="bn">${w.bn}</b>!`, `${y[1]} <b lang="bn">${w.bn}</b>, ${esc(w.en)}.`]); out.innerHTML = `${T('খেয়েছে', 'Eaten')}: ${[...known.values()].map((k) => `<span lang="bn">${k.bn}</span>`).join(' · ')}`; store.set('fed', [...new Set([...store.get('fed', []), w.k])]); if (known.size % 3 === 0) drop('feed', hero); setTimeout(() => { if (known.size >= lot.length) { known.clear(); deal(); } busy = false; ask(); }, 2300); }
+  else { me?.w.feel('spit', 'rim', 1); me?.w.pokeSq(-1); blip([220, 160], 0.12, 'square'); b.classList.remove('fly'); b.classList.add('back'); b.style.scale = ''; b.style.translate = ''; say(line('no', { w: w.bn, e: w.en }), () => say(asks(want), null, hintPic())); setTimeout(() => { b.classList.remove('back'); busy = false; }, 520); }
 }
 bites.forEach((b) => {
   let d = null; b.addEventListener('pointerdown', (e) => { if (busy || e.button) return; b.setPointerCapture(e.pointerId); d = { x: e.clientX, y: e.clientY, far: 0 }; b.classList.add('held'); if (!heard) { heard = true; } });
@@ -30,10 +34,10 @@ bites.forEach((b) => {
 });
 deal(true); want = lot[0];
 const shake = () => { if (busy) return; if (hp) hp.wob = 1.6; me?.w.pokeSq(1.4); me?.w.feel('wow', 'ears', 1.1); blip([180, 240, 180, 260], 0.06); bites.forEach((b) => b.classList.add('gone')); setTimeout(() => { known.clear(); deal(); ask(); }, 320); }; const arm = shaker(shake); $('#shake').addEventListener('click', () => { arm(); shake(); });
-poke('#hit-hero, #hit-rooms, #hit-slate, #hit-door', () => (me?.slot === hero ? say(asks(want)) : say(line('poke'))));
+poke('#hit-hero, #hit-rooms, #hit-slate, #hit-door', () => (me?.slot === hero ? say(asks(want), null, hintPic()) : say(line('poke'))));
 // the first touch anywhere lets the voice speak (browsers keep quiet until then)
-addEventListener('pointerdown', () => { if (!heard) { heard = true; say(asks(want)); } }, { once: true });
-let nag = false; stage.hooks.push(() => { if (!me || me.slot !== hero || busy) return; const b = me.w.idle > me.w.M.bore; if (b && !nag) say(line('bored')); if (!b && nag) say(asks(want)); nag = b; });
+addEventListener('pointerdown', () => { if (!heard) { heard = true; say(asks(want), null, hintPic()); } }, { once: true });
+let nag = false; stage.hooks.push(() => { if (!me || me.slot !== hero || busy) return; const b = me.w.idle > me.w.M.bore; if (b && !nag) say(line('bored')); if (!b && nag) say(asks(want), null, hintPic()); nag = b; });
 
 /* ---------- the plates: each says its name when a finger comes near ---------- */
 $$('.plate').forEach((p) => { const hi = () => { if (p.said && performance.now() - p.said < 2500) return; p.said = performance.now(); speak(p.dataset.say); me?.w.feel('wow', 'up', 0.8); }; p.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && hi()); p.addEventListener('focus', hi); });
@@ -58,4 +62,12 @@ const here = () => { const c = innerHeight * 0.55; for (const [s, f] of spots) {
 if (me) { me.next = here; stage.hooks.push(() => { if (me.before || me.bed) return; const s = here(); if (s !== me.slot) { me.eye = null; me.go(s, 0.8); if (s === door) me.w.feel('think', 'chin', 1.6); } }); }
 
 /* ---------- an unattended tour ---------- */
-if (isReel) import('./reel.js?v=k1').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
+if (isReel) import('./reel.js?v=k2').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
+
+/* ---------- stuck in the hero: ask again, then show which fruit ---------- */
+const inHero = () => me?.slot === hero && !busy && document.visibilityState === 'visible' && hero.getBoundingClientRect().bottom > 0;
+stuck({ again: () => inHero() && say(asks(want), null, hintPic()), hint: () => inHero() && wiggle(bites.find((b) => b.w?.k === want.k && !b.classList.contains('gone'))) }).start();
+
+/* ---------- the sweet jar ---------- */
+const fillJar = () => { pile($('#heap'), $('#by-list')); const n = $('#by-n'); if (n) n.textContent = bnNum(total()); };
+fillJar(); addEventListener('jar', fillJar); addEventListener('ui', fillJar);

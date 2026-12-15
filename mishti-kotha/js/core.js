@@ -67,3 +67,6 @@ export function form(el, done) {
 }
 export function save(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }
 export const seg = (root, fn) => { const b = $$('button', root); b.forEach((x) => x.addEventListener('click', () => { b.forEach((y) => y.setAttribute('aria-pressed', y === x)); fn(x.dataset.v, x); })); };
+
+/* ---------- works offline once opened: see sw.js ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !isReel) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));

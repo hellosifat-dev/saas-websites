@@ -1,9 +1,10 @@
 // The feeding game. Ten little rounds of five kinds. A wrong answer is never the end: try again until it is right.
-import { $, $$, reduced, blip, speak, store, shuffle, pick, T } from './core.js?v=k1';
-import { me, start, say, line, poke, spec } from './teacher.js?v=k1';
-import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k1';
+import { $, $$, reduced, blip, speak, store, shuffle, pick, T } from './core.js?v=k2';
+import { me, start, say, line, poke, spec } from './teacher.js?v=k2';
+import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k2';
+import { drop, stuck, wiggle, rain, age } from './kid.js?v=k2';
 start('#s-lesson');
-const q = $('#q'), jar = $('#jar'), bn = (s) => `<b lang="bn">${s}</b>`, few = (a, w, k = 3) => shuffle([w, ...shuffle(a.filter((x) => x !== w)).slice(0, k - 1)]);
+const q = $('#q'), jar = $('#l-bar'), bn = (s) => `<b lang="bn">${s}</b>`, few = (a, w, k = age().choices) => shuffle([w, ...shuffle(a.filter((x) => x !== w)).slice(0, k - 1)]);
 const withPic = LETTERS.filter((l) => l.pic && !l.pic.includes('golla') && l.ch !== 'ঙ');
 const ORDER = ['feed', 'find', 'count', 'letter', 'colour', 'feed', 'find', 'count', 'letter', 'find'];
 let n = 0, clean = 0, slip = false, now;
@@ -20,7 +21,7 @@ const KINDS = {
 function next() {
   slip = false; if (n >= ORDER.length) return end(); now = KINDS[ORDER[n]]();
   q.innerHTML = `<h2>${T(...now.ask)}</h2>${now.show || ''}<div class="opt3" role="group" aria-label="${T('উত্তর', 'Answers')}"></div><button type="button" class="hear-q" id="hear-q">${T('আবার শোনো', 'Hear it again')}</button>`;
-  const g = $('.opt3', q); for (const o of now.opts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'op3'; b.innerHTML = o.html; b.setAttribute('aria-label', `${o.w.bn}${o.w.en ? ', ' + o.w.en : ''}`); b.addEventListener('click', () => answer(b, o)); g.append(b); }
+  const g = $('.opt3', q); g.style.setProperty('--n', now.opts.length); for (const o of now.opts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'op3'; b.dataset.ok = o.ok ? '1' : ''; b.innerHTML = o.html; b.setAttribute('aria-label', `${o.w.bn}${o.w.en ? ', ' + o.w.en : ''}`); b.addEventListener('click', () => answer(b, o)); g.append(b); }
   $('#hear-q').addEventListener('click', () => say(now.ask)); say(now.ask);
   if (n) { const h = $('h2', q); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
   if (!reduced) q.animate([{ transform: 'translateX(60px) rotate(2deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
@@ -30,10 +31,13 @@ function answer(b, o) {
   else { slip = true; b.classList.add('no'); b.disabled = true; me?.w.feel('spit', 'rest', 1.1); me?.w.pokeSq(-0.9); blip([220, 160], 0.12, 'square'); say(line('no', { w: o.w.bn, e: o.w.en }), () => say(now.ask)); }
 }
 function end() {
-  const past = store.get('games', 0) + 1; store.set('games', past); store.set('lesson', { clean, at: Date.now() });
+  const past = store.get('games', 0) + 1; store.set('games', past); rain(); setTimeout(() => drop('game', $('.res', q)), 600); store.set('lesson', { clean, at: Date.now() });
   q.innerHTML = `<div class="res"><h2>${T(clean > 8 ? 'হাঁড়ি একদম খালি!' : clean > 5 ? 'পেট ভরে গেছে!' : 'শেষ পর্যন্ত খেললে!', clean > 8 ? 'The pot is empty!' : clean > 5 ? 'A full tummy!' : 'You played to the end!')}</h2><p>${T(`প্রথমবারেই ঠিক: ${digits(clean)}টা, দশটার মধ্যে।`, `Right first time: ${clean} out of 10.`)}</p><div class="do"><button type="button" class="btn" id="again">${T('আবার খেলি', 'Play again')}</button><a class="btn line" href="index.html">${T('বাড়ি যাই', 'Go home')}</a></div></div>`;
   $('#again').addEventListener('click', () => { n = 0; clean = 0; bar(); next(); }); me?.w.feel('happy', 'wave', 2.4); say(clean > 5 ? ['খুব ভালো খেলেছ!', 'You played so well!'] : ['শেষ! আবার খেলবে?', 'Finished! Play again?']);
 }
 poke('#hit-lesson', () => say(now?.ask || line('poke')));
 let first = true; addEventListener('pointerdown', () => { if (first && now) { first = false; say(now.ask); } }, { once: true });
 bar(); setTimeout(() => me?.w.feel('happy', 'wave', 1.6), 300); next(); void speak;
+
+/* ---------- stuck: ask again, then show which one ---------- */
+stuck({ again: () => now && n < ORDER.length && say(now.ask), hint: () => n < ORDER.length && wiggle($('.op3[data-ok="1"]:not(:disabled)', q)) }).start();

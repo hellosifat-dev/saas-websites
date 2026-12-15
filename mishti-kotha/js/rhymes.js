@@ -1,7 +1,8 @@
 // The rhyme book: one rhyme at a time, read aloud line by line while the line lights up.
-import { $, $$, speak, hush, store, wait, reduced, T } from './core.js?v=k1';
-import { me, start, say, poke } from './teacher.js?v=k1';
-import { RHYMES } from './data.js?v=k1';
+import { $, $$, speak, hush, store, wait, reduced, T } from './core.js?v=k2';
+import { me, start, say, poke } from './teacher.js?v=k2';
+import { drop } from './kid.js?v=k2';
+import { RHYMES } from './data.js?v=k2';
 start('#s-rhy');
 const list = $$('#list button'), verse = $('#verse'), read = $('#read'), slow = $('#slow'), pic = $('#rpic'); let cur = RHYMES[0], run = 0;
 const done = new Set(store.get('rhymes', []));
@@ -14,7 +15,7 @@ function show(r) {
 async function go(k) {
   const mine = ++run, lis = $$('li', verse); hush(); me?.w.feel('happy', 'rest', 1); read.disabled = slow.disabled = false;
   for (let i = 0; i < lis.length; i++) { if (mine !== run) return; lis.forEach((l, j) => { l.classList.toggle('now', j === i); l.classList.toggle('was', j < i); }); me?.w.talk(2.2); if (i % 2) me?.w.pokeSq(0.3); const heard = await speak(cur.lines[i][0], 'bn', { slow: k }); if (!heard) await wait(2400 / k); else await wait(260); }
-  if (mine !== run) return; lis.forEach((l) => { l.classList.remove('now'); l.classList.add('was'); }); done.add(cur.k); store.set('rhymes', [...done]); me?.w.feel('happy', 'up', 1.6); say(['আবার শুনবে? নাকি অন্যটা?', 'Again? Or another one?']);
+  if (mine !== run) return; lis.forEach((l) => { l.classList.remove('now'); l.classList.add('was'); }); done.add(cur.k); store.set('rhymes', [...done]); drop('rhyme', $('.book .page')); me?.w.feel('happy', 'up', 1.6); say(['আবার শুনবে? নাকি অন্যটা?', 'Again? Or another one?']);
 }
 list.forEach((b) => b.addEventListener('click', () => { show(RHYMES.find((r) => r.k === b.dataset.k)); say([`${cur.bn}।`, `<b lang="bn">${cur.bn}</b>, ${cur.en}.`]); }));
 read.addEventListener('click', () => go(1)); slow.addEventListener('click', () => go(0.7));

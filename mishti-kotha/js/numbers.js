@@ -1,7 +1,9 @@
 // One to ten: put sweets in the pot one by one and the teacher counts them out loud.
-import { $, $$, store, speak, blip, reduced, T, wait } from './core.js?v=k1';
-import { stage, me, start, say, poke } from './teacher.js?v=k1';
-import { NUMS } from './data.js?v=k1';
+import { $, $$, store, speak, blip, reduced, T, wait } from './core.js?v=k2';
+import { stage, me, start, say, poke } from './teacher.js?v=k2';
+import { NUMS } from './data.js?v=k2';
+import { drop as toJar, stuck, wiggle, age } from './kid.js?v=k2';
+const MAX = age().max;
 const potEl = $('#pot'), pot = stage.ok ? stage.pot(potEl) : null; start('#s-num');
 const tray = $('#tray'), pick = $$('#pick button'); let n = 3, got = 0, busy = false;
 const done = new Set(store.get('numbers', []));
@@ -16,7 +18,7 @@ async function drop(b) {
   else b.style.opacity = 0;
   if (pot) pot.wob = 0.7; blip([380 + now * 40], 0.07); card(); me?.w.pokeSq(0.4);
   if (now < n) { speak(NUMS[now - 1].bn); me?.w.feel('wow', 'up', 0.5); return; }
-  if (now === n) { busy = true; await speak(NUMS[now - 1].bn); done.add(n); store.set('numbers', [...done]); me?.w.feel('happy', 'up', 1.8); if (me && !reduced) me.w.spin = Math.PI * 2; blip([520, 660, 880, 1040], 0.08); await say([`${NUMS[n - 1].bn}টা! একদম ঠিক!`, `<b lang="bn">${NUMS[n - 1].bn}</b>! Exactly right!`]); await wait(1400); set(n === 10 ? 1 : n + 1); }
+  if (now === n) { busy = true; await speak(NUMS[now - 1].bn); const fresh = !done.has(n); done.add(n); store.set('numbers', [...done]); toJar('number', potEl); void fresh; me?.w.feel('happy', 'up', 1.8); if (me && !reduced) me.w.spin = Math.PI * 2; blip([520, 660, 880, 1040], 0.08); await say([`${NUMS[n - 1].bn}টা! একদম ঠিক!`, `<b lang="bn">${NUMS[n - 1].bn}</b>! Exactly right!`]); await wait(1400); set(n >= MAX ? 1 : n + 1); }
 }
 pick.forEach((b) => b.addEventListener('click', () => set(+b.dataset.n)));
 $('#again').addEventListener('click', () => set(n));
@@ -24,3 +26,7 @@ poke('#hit-num', ask);
 addEventListener('pointerdown', () => ask(), { once: true });
 addEventListener('ui', card);
 set(3, true);
+
+/* ---------- little ones count to five; help when stuck ---------- */
+pick.forEach((b) => { if (+b.dataset.n > MAX) b.hidden = true; });
+stuck({ again: () => !busy && ask(), hint: () => !busy && wiggle($('#tray .ball:not(.in)')) }).start();

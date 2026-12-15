@@ -185,3 +185,80 @@
 .tabs button small { margin-left: 7px; font-size: 0.8em; opacity: 0.75; }
 [data-ui="bn"] .tabs button small, [data-ui="bn"] .f-in li a small { display: none; }
 [data-ui="bn"] main p:not(.small):not(.by) { font-size: 1.08em; }
+
+/* ---------- round 3: the sweet jar in the header ---------- */
+.jar { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 14px 6px 10px; border-radius: 26px; background: #fff; color: var(--plum); text-decoration: none; box-shadow: 0 3px 0 rgba(74, 16, 48, 0.18), 0 8px 16px -8px rgba(74, 16, 48, 0.45); }
+.jar .jr { width: 30px; height: 30px; flex: none; }
+.jar b { font: 700 22px/1 var(--disp); min-width: 1ch; }
+.jar.pop { animation: jarpop 0.55s cubic-bezier(0.3, 1.8, 0.5, 1); }
+@keyframes jarpop { 30% { transform: scale(1.28) rotate(-8deg); } 60% { transform: scale(0.94) rotate(5deg); } }
+@media (min-width: 860px) {
+  .head { justify-content: flex-start; } #nav { margin-left: auto; } .jar { order: 5; margin-left: 10px; }
+  .jar.peek { position: fixed; top: 14px; right: 14px; z-index: 70; animation: peek 0.3s ease-out; }
+  @keyframes peek { from { transform: translateY(-80px); } }
+}
+@media (max-width: 859px) { .head { gap: 8px; } .jar { margin-left: auto; min-height: 48px; } }
+.fly-sweet { position: fixed; z-index: 90; width: 56px; height: 56px; pointer-events: none; filter: drop-shadow(0 6px 5px rgba(60, 20, 0, 0.35)); }
+
+/* ---------- a shower of sweets ---------- */
+.rain { position: fixed; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; }
+.rain img { position: absolute; top: -90px; height: auto; animation: fall 2.4s cubic-bezier(0.5, 0, 0.9, 0.6) forwards; filter: drop-shadow(0 6px 5px rgba(60, 20, 0, 0.3)); }
+@keyframes fall { to { transform: translateY(calc(100vh + 120px)) rotate(var(--r)); } }
+
+/* ---------- "this one!": a jiggle that shows where to tap ---------- */
+.hint { animation: hintw 0.85s ease-in-out 2; filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px rgba(255, 210, 63, 0.95)); }
+@keyframes hintw { 0%, 100% { rotate: 0deg; } 15% { rotate: -10deg; } 32% { rotate: 9deg; } 50% { rotate: -6deg; } 68% { rotate: 4deg; } }
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } .jar.pop { animation: none; } }
+
+/* ---------- the bubble can show what it means ---------- */
+.bubble.has-pic { display: flex; align-items: center; gap: 12px; padding-left: 12px; }
+.b-pic { width: 64px; height: 64px; flex: none; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--mango); }
+@media (max-width: 859px) { .b-pic { width: 52px; height: 52px; } }
+
+/* ---------- how many answers, by age ---------- */
+.choices { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+.opt3 { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+.choices[style*="--n: 2"], .opt3[style*="--n: 2"] { max-width: 520px; }
+@media (max-width: 859px) { .choices { grid-template-columns: repeat(min(var(--n, 4), 2), minmax(0, 1fr)); } .opt3[style*="--n: 4"] { grid-template-columns: 1fr 1fr; } }
+.nu-pick button[hidden] { display: none; }
+.age-note { margin: -4px 0 6px; }
+
+/* ---------- the jar on the home page ---------- */
+.boyam { position: relative; background: var(--day, none), var(--wall, none), #fff1d6; padding: clamp(150px, 15vw, 220px) var(--gut) clamp(110px, 10vw, 160px); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 5vw; align-items: center; }
+.boyam .drip { fill: var(--plum); }
+.by-txt p { margin: 14px 0 24px; max-width: 30em; }
+.by-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+.by-list li { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 30px 24px 28px 26px; background: rgba(255, 255, 255, 0.75); }
+.by-list img { width: 54px; height: 54px; object-fit: contain; }
+.by-list span { display: grid; line-height: 1.15; } .by-list b { font: 700 22px/1.1 var(--disp); } .by-list small { font-size: 15px; opacity: 0.8; }
+.by-list output { font: 700 30px/1 var(--disp); color: #b50d2e; }
+.by-art { justify-self: center; width: min(360px, 90%); }
+.glass { position: relative; aspect-ratio: 0.82; border-radius: 34% 34% 22% 22% / 18% 18% 12% 12%; background: linear-gradient(100deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 30%, rgba(255, 255, 255, 0.05) 60%, rgba(255, 255, 255, 0.4)); box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.85), inset 0 -18px 30px rgba(140, 90, 40, 0.18), 12px 30px 40px -16px rgba(90, 50, 10, 0.45); overflow: hidden; }
+.glass::after { content: ''; position: absolute; left: 12%; top: 16%; width: 9%; height: 58%; border-radius: 20px; background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); pointer-events: none; }
+.glass .lid { position: absolute; left: 18%; right: 18%; top: 0; height: 9%; border-radius: 0 0 14px 14px; background: linear-gradient(#e2683a, #b8461f); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15); z-index: 2; }
+.heap { position: absolute; inset: 14% 6% 4%; }
+.heap img { position: absolute; width: 19%; height: auto; filter: drop-shadow(0 3px 2px rgba(60, 20, 0, 0.3)); }
+.by-n { position: absolute; left: 0; right: 0; top: 30%; text-align: center; display: grid; justify-items: center; z-index: 1; pointer-events: none; }
+.by-n b { font: 700 clamp(64px, 7vw, 104px)/0.9 var(--disp); color: var(--plum); text-shadow: 0 3px 0 #fff, 0 0 20px rgba(255, 255, 255, 0.9); }
+.by-n small { font: 600 20px/1 var(--disp); text-shadow: 0 0 10px #fff; }
+@media (max-width: 859px) { .boyam { display: block; padding: 110px 16px 90px; } .by-list { grid-template-columns: 1fr; } .by-art { margin-top: 28px; width: 76%; } }
+
+/* ---------- touch: no stray selection, zoom or grey flash while playing ---------- */
+html { -webkit-tap-highlight-color: transparent; }
+button, .bite, .card, .op3, .plate, .ball, .nu-pick button, .mould, .keys button, .verse li, .jar { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+img { -webkit-user-drag: none; }
+#slate, .slate canvas, canvas.slate { touch-action: none; overscroll-behavior: contain; }
+body { overscroll-behavior-y: none; }
+[data-age="s"] .res > p, [data-age="s"] #score { display: none; }
+@media (min-width: 860px) and (max-width: 1240px) { .lesson { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
+/* ---------- round 3: tablets held upright (600–859px) and phones ---------- */
+@media (max-width: 859px) { .p-rhy .head .logo { color: var(--plum); } .num .nu-card { align-self: stretch; } .by-art { width: min(76%, 320px); margin-inline: auto; } }
+@media (min-width: 600px) and (max-width: 859px) {
+  .choices { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
+  .num { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .num > * { grid-column: 1; } .num .nu-card { align-self: start; } .num { grid-template-rows: repeat(5, auto) 1fr; } .nu-table { grid-column: 2; grid-row: 2 / span 4; order: 0; } .nu-pot { width: 100%; }
+  .nu-pick button { width: calc((100% - 32px) / 5); }
+  #s-num, #hit-num { top: 90px; bottom: auto; right: 12px; width: 30%; height: 220px; }
+  .rh-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .by-list { grid-template-columns: 1fr 1fr; }
+}
