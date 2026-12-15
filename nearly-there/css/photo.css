@@ -1,0 +1,72 @@
+/* Second round: the objects are photographs. Each one is a 3D model rendered once (img/real, made in code),
+   the live part (a loader, a ticket, a number) sits on it, and a gloss render of the same object lies over
+   the top in screen blend, so the light falls across the print as it would on the real thing. */
+
+/* ---------- the cases on the belt: ribbed polycarbonate, rubber grip, spinner wheels, a webbing strap ---------- */
+.bag { box-shadow: none; border-radius: 0; }
+.bag::before { content: ''; position: absolute; inset: -23.333% -12% -11.333%; width: auto; height: auto; translate: none; border: 0; border-radius: 0; box-shadow: none; background: var(--case) 0 0 / 100% 100% no-repeat; z-index: 0; pointer-events: none; }
+.bag.k1::before { inset: -26.923% -10.345% -13.077%; width: auto; }
+.bag.k2::before { inset: -20.588% -12% -10%; }
+.bag::after { content: ''; position: absolute; inset: 0; left: 0; right: 0; bottom: 0; height: auto; background: var(--gl) 0 0 / 100% 100% no-repeat; mix-blend-mode: screen; border-radius: 30px; z-index: 2; pointer-events: none; }
+.bag.k1::after { border-radius: 14px; } .bag.k2::after { border-radius: 44px; }
+.bag .win, .bag .win { background: none !important; z-index: 1; }
+.win::after, .k2 .win::before { display: none; }
+.bag:hover .win { translate: none; }
+.bag .tagg { z-index: 3; }
+.bag.k0 { --gl: url(../img/real/gloss-k0.webp); } .bag.k1 { --gl: url(../img/real/gloss-k1.webp); } .bag.k2 { --gl: url(../img/real/gloss-k2.webp); }
+.bag[style*="--b:#ff5a3c"], .bag[style*="--b: #ff5a3c"] { --case: url(../img/real/case-k0-ff5a3c.webp); }
+.bag[style*="--b:#ffffff"], .bag[style*="--b: #ffffff"] { --case: url(../img/real/case-k0-ffffff.webp); }
+.bag[style*="--b:#14104a"], .bag[style*="--b: #14104a"] { --case: url(../img/real/case-k1-14104a.webp); }
+.bag[style*="--b:#2b22e0"], .bag[style*="--b: #2b22e0"] { --case: url(../img/real/case-k1-2b22e0.webp); }
+.bag[style*="--b:#9ff0cb"], .bag[style*="--b: #9ff0cb"] { --case: url(../img/real/case-k2-9ff0cb.webp); }
+.bag[style*="--b:#ffc62e"], .bag[style*="--b: #ffc62e"] { --case: url(../img/real/case-k2-ffc62e.webp); }
+/* the loader is printed on the shell: a little less than solid ink, picking up the shell's shading */
+.bag .win .ld { opacity: 0.94; }
+.bag::after { opacity: 0.7; }
+
+/* ---------- the belt: rubber plates with steel rivets, a brushed steel skirt, rubber curtain flaps on a steel bar ---------- */
+.slats { background: #07060c; }
+.slats::before { background: url(../img/real/belt.webp) 0 0 / 184px 100% repeat-x; }
+.slats::after { background: url(../img/real/skirt.webp) 0 0 / 100% 100% no-repeat; }
+.flaps i { background: url(../img/real/flap.webp) 0 0 / 100% 100% no-repeat; border-radius: 0; box-shadow: 5px 8px 9px rgb(6 4 30 / 0.4); }
+.flaps::before { background: url(../img/real/bar.webp) 0 0 / 100% 100% no-repeat; box-shadow: 0 6px 9px rgb(6 4 30 / 0.45); }
+
+/* ---------- screens: a device of black glass in an aluminium edge; the live screen shows through its window ---------- */
+.screen, .trio > span, .three > div > span, .board, .c-scr { border-style: solid; border-color: transparent; border-image: url(../img/real/device.webp) 44 / 22px stretch; }
+.screen { border-width: 18px; border-radius: 22px; }
+.trio > span { border-width: 17px; border-radius: 22px; box-shadow: 0 18px 30px rgb(80 10 0 / 0.35); }
+.three > div > span { border: 16px solid transparent; border-image: url(../img/real/device.webp) 44 / 20px stretch; border-radius: 20px; box-shadow: 0 12px 22px rgb(16 8 60 / 0.25); }
+.board { border-width: 16px; border-radius: 22px; box-shadow: 0 20px 34px rgb(90 50 0 / 0.35); }
+.c-scr { border-width: 14px; border-radius: 20px; box-shadow: inset 0 5px 12px rgb(16 8 60 / 0.3); position: relative; }
+.screen::after, .trio > span::after, .board::after { background: url(../img/real/glass.webp) 0 0 / 100% 100% no-repeat; mix-blend-mode: screen; opacity: 0.28; border-radius: 0; }
+@media (max-width: 899px) {
+  .screen { border-width: 12px; border-image-width: 15px; border-radius: 15px; }
+  .trio > span { border-width: 10px; border-image-width: 13px; border-radius: 14px; }
+  .board { border-width: 11px; border-image-width: 14px; border-radius: 15px; }
+  .c-scr { border-width: 10px; border-image-width: 13px; border-radius: 14px; }
+  .three > div > span { border-width: 12px; border-image-width: 15px; }
+}
+
+/* ---------- the Hold button: a yellow plastic arcade cap in a black bezel ---------- */
+.push::before { background: url(../img/real/ring.webp) 0 0 / 100% 100% no-repeat; border-radius: 0; box-shadow: none; filter: drop-shadow(0 18px 16px rgb(60 8 20 / 0.4)); }
+.push b, .push.down b { background: url(../img/real/cap.webp) 0 0 / 100% 100% no-repeat; border-radius: 0; box-shadow: none; padding-bottom: 22px; color: #3a2400; text-shadow: 0 1px 0 rgb(255 240 190 / 0.7); }
+
+/* ---------- the ticket machine: enamelled steel, a chrome slot and a lamp behind glass ---------- */
+.m-box { background: url(../img/real/mbox.webp) 0 0 / 100% 100% no-repeat; box-shadow: 0 8px 8px rgb(90 40 0 / 0.3), 0 26px 34px rgb(90 40 0 / 0.25); }
+.m-slit { background: none; box-shadow: none; }
+.m-lamp { background: url(../img/real/lamp.webp) 0 0 / 100% 100%; box-shadow: none; }
+.mach.hot .m-lamp { background-image: url(../img/real/lamp-on.webp); box-shadow: 0 0 30px 10px rgb(159 240 203 / 0.7); }
+@media (max-width: 899px) { .m-box { background-image: url(../img/real/mbox-s.webp); } }
+
+/* ---------- the lever cabinet: enamelled steel, a chrome rod with a phenolic ball ---------- */
+.cab { background: url(../img/real/cab.webp) 0 0 / 100% 100% no-repeat; box-shadow: 0 -2px 14px rgb(8 40 60 / 0.25); }
+.lever::before { background: url(../img/real/lever-base.webp) 0 0 / 100% 100% no-repeat; }
+.lever i::before { background: url(../img/real/ball.webp) 0 0 / 100% 100% no-repeat; box-shadow: none; filter: drop-shadow(6px 10px 8px rgb(8 40 60 / 0.35)); }
+@media (max-width: 899px) { .cab { background-image: url(../img/real/cab-s.webp); } }
+
+/* ---------- the sand tube: thin glass ---------- */
+.t-glass { border-color: rgb(255 255 255 / 0.3); background: rgb(255 255 255 / 0.05); }
+.t-glass::after { inset: 0; width: auto; border-radius: 0 0 22px 22px; background: url(../img/real/tube.webp) 0 0 / 100% 100% no-repeat; mix-blend-mode: screen; opacity: 0.9; }
+
+/* ---------- the maker's drum: a round window in an enamelled steel ring ---------- */
+.drum { border-color: transparent; background: url(../img/real/drum.webp) center / 100% 100% no-repeat border-box, #fff border-box; box-shadow: 0 34px 44px rgb(8 60 50 / 0.34); }

@@ -4,7 +4,7 @@ const D = [[0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1], [1, 0], [1, 1]]
 const WALL = 255, HELD = 128; // a held grain hangs in the air until somebody touches it
 export class Sand {
   /** canvas, size of a grain in CSS pixels, colours of the grains */
-  constructor(canvas, { grain = 5, colors = ['#ffffff'], open = false, wall = null } = {}) { this.c = canvas; this.x = canvas.getContext('2d'); this.grain = grain; this.pal = new Uint32Array(256); colors.forEach((c, i) => (this.pal[i + 1] = RGB(c))); this.nc = colors.length; this.wc = wall ? RGB(wall) : 0; this.fly = null; this.open = open; this.dir = 0; this.n = 0; this.still = 0; this.seed = 1; this.size(); }
+  constructor(canvas, { grain = 5, colors = ['#ffffff'], open = false, wall = null } = {}) { this.c = canvas; this.x = canvas.getContext('2d'); this.grain = grain; this.pal = new Uint32Array(256); colors.forEach((c, i) => (this.pal[i + 1] = RGB(c))); const tone = (v, k) => { const f = (s) => Math.min(255, ((v >> s) & 255) * k + (k > 1 ? (k - 1) * 70 : 0)) & 255; return ((255 << 24) | (f(16) << 16) | (f(8) << 8) | f(0)) >>> 0; }; this.lit = [1.22, 1.07, 0.84, 0.6].map((k) => { const t = new Uint32Array(256); this.pal.forEach((v, i) => (t[i] = v && tone(v, k))); t[127] = wall ? tone(RGB(wall), k > 1 ? 1 : k === 0.84 ? 0.93 : 0.76) : 0; return t; }); this.nc = colors.length; this.wc = wall ? RGB(wall) : 0; this.fly = null; this.open = open; this.dir = 0; this.n = 0; this.still = 0; this.seed = 1; this.size(); }
   rnd() { this.seed = (this.seed * 16807) % 2147483647; return this.seed / 2147483647; }
   size() { const w = this.c.clientWidth, h = this.c.clientHeight; if (!w || !h) return false; const W = Math.ceil(w / this.grain), H = Math.ceil(h / this.grain); if (W === this.W && H === this.H) return false; const old = this.g, ow = this.W, oh = this.H; this.W = W; this.H = H; this.c.width = W; this.c.height = H; this.g = new Uint8Array(W * H); this.img = new ImageData(W, H); this.px = new Uint32Array(this.img.data.buffer); this.n = 0; if (old) for (let y = 1; y <= Math.min(H, oh); y++) for (let x = 0; x < Math.min(W, ow); x++) { const v = old[(oh - y) * ow + x]; if (v && v !== WALL) { this.g[(H - y) * W + x] = v; this.n++; } } this.still = 0; this.dirty = true; return true; }
   /** Solid shapes: paint them on a small canvas once, then they are walls. */
@@ -34,8 +34,10 @@ export class Sand {
   draw(dt = 0.016) {
     if (!this.dirty && !this.fly) return; this.dirty = false; const { px, g, pal, W, fly: f } = this; for (let i = 0; i < g.length; i++) px[i] = g[i] === WALL ? this.wc : pal[g[i] & 127];
     if (f) { f.t += dt / f.time; let left = 0; for (let k = 0; k < f.n; k++) { if (f.b[k] < 0) continue; let u = (f.t - f.d[k]) / 0.4; if (u >= 1) { g[f.b[k]] = f.v[k] | HELD; px[f.b[k]] = pal[f.v[k]]; f.b[k] = -1; continue; } left++; if (u < 0) u = 0; u = u * u * (3 - 2 * u); const a = f.a[k], b = f.b[k], x = Math.round((a % W) + ((b % W) - (a % W)) * u), y = Math.round(((a / W) | 0) + (((b / W) | 0) - ((a / W) | 0)) * u - Math.sin(u * Math.PI) * (6 + (k % 9))); if (x >= 0 && x < W && y >= 0 && y < this.H) px[y * W + x] = pal[f.v[k]]; } if (!left) { this.fly = null; this.still = 0; f.done?.(); } }
-    this.x.putImageData(this.img, 0, 0);
+    this.shade(); this.x.putImageData(this.img, 0, 0);
   }
+  /** The lamp is up on the left: the heap gets a bright and a dark side, and throws a shadow on the wall behind. */
+  shade() { const { W, H, g, px, lit } = this, N = W * H; for (let y = 2, i; y < H - 3; y++) { i = y * W + 3; for (let x = 3; x < W - 3; x++, i++) { const v = g[i]; if (v) { const t = !g[i - W] || !g[i - 1] ? 0 : !g[i + W] || !g[i + 1] ? 3 : !g[i - 2 * W - 2] ? 1 : !g[i + 2 * W + 2] ? 2 : -1; if (t >= 0) px[i] = lit[t][v & 127]; } else if (!px[i]) { if (g[i - W - 1]) px[i] = 0x78280612; else if (g[i - 2 * W - 2]) px[i] = 0x50280612; else if (i > 3 * W + 3 && g[i - 3 * W - 3]) px[i] = 0x26280612; } } } }
   clear() { for (let i = 0; i < this.g.length; i++) if (this.g[i] !== WALL) this.g[i] = 0; this.n = 0; this.still = 0; this.dirty = true; }
 }
 /** Run something every frame, but only while its element is on the screen. */
