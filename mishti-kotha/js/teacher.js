@@ -1,8 +1,8 @@
 // The child's own teacher, the night pot in the footer and the menu: the same on every page.
-import { $, $$, pick, babble, reduced, esc, T, ui, speak } from './core.js?v=k2';
-import { Stage, mine } from './stage.js?v=k2';
-import { LINES } from './data.js?v=k2';
-import './kid.js?v=k2';
+import { $, $$, pick, babble, reduced, esc, T, ui, speak } from './core.js?v=k3';
+import { Stage, mine } from './stage.js?v=k3';
+import { LINES } from './data.js?v=k3';
+import './kid.js?v=k3';
 export const stage = new Stage();
 export const spec = mine();
 /** A line for the current temper: returns [bn, en] with the teacher's name and the word filled in. w is Bangla, e its English. */
@@ -14,14 +14,15 @@ const bub = $('#bubble'); let bt;
  * In Bangla the whole line is spoken; in English only the Bangla words in it are, so the child hears how they sound.
  */
 /** Golla speaks: t is [bangla, english] or html. pic is an optional picture of what it means, for children who cannot read yet. */
+const ph = (p) => (!p ? '' : typeof p === 'string' ? `<img class="b-pic" src="${p}" alt="">` : p.c ? `<i class="b-pic b-col" style="--c:${p.c}"></i>` : `<span class="b-pic b-peek"><img src="${p.src}" alt="" style="transform-origin:${p.x}% ${p.y}%"></span>`);
 export function say(t, then, pic) {
-  const html = Array.isArray(t) ? T(t[0], t[1]) : t; if (bub) { bub.dataset.t = Array.isArray(t) ? JSON.stringify(t) : ''; bub.dataset.p = pic || ''; bub.classList.toggle('has-pic', !!pic); bub.innerHTML = `${pic ? `<img class="b-pic" src="${pic}" alt="">` : ''}<span>${html}</span>`; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); }
+  const html = Array.isArray(t) ? T(t[0], t[1]) : t; if (bub) { bub.dataset.t = Array.isArray(t) ? JSON.stringify(t) : ''; bub.dataset.p = pic ? JSON.stringify(pic) : ''; bub.classList.toggle('has-pic', !!pic); bub.innerHTML = `${ph(pic)}<span>${html}</span>`; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); }
   const tmp = document.createElement('div'); tmp.innerHTML = html; const words = ui === 'bn' ? tmp.textContent : $$('[lang="bn"]', tmp).map((e) => e.textContent).join('। ');
   const spoken = words.trim() ? speak(words) : Promise.resolve(false); spoken.then((ok) => { if (!ok && bub) babble(tmp.textContent); });
   me?.w.talk(Math.min(2.4, 0.4 + tmp.textContent.length * 0.05)); clearTimeout(bt); if (then) bt = setTimeout(then, 2600); return spoken;
 }
 // the bubble keeps its words when the language changes
-addEventListener('ui', () => { if (bub && bub.dataset.t) bub.innerHTML = `${bub.dataset.p ? `<img class="b-pic" src="${bub.dataset.p}" alt="">` : ''}<span>${T(...JSON.parse(bub.dataset.t))}</span>`; });
+addEventListener('ui', () => { if (bub && bub.dataset.t) bub.innerHTML = `${bub.dataset.p ? ph(JSON.parse(bub.dataset.p)) : ''}<span>${T(...JSON.parse(bub.dataset.t))}</span>`; });
 
 export function start(slot) {
   if (!stage.ok) return null; const el = $(slot), f = $('#f-pot'), m = $('#m-slot'), np = f && stage.pot(f, { night: true }); me = stage.add(spec, el); me.home = el;

@@ -1,11 +1,11 @@
 // Every letter has a mould. Hear it, see its word, write it, and the mould fills.
-import { $, $$, store, speak, blip, reduced, T } from './core.js?v=k2';
-import { me, start, poke, say } from './teacher.js?v=k2';
-import { LETTERS, readOut } from './data.js?v=k2';
-import { Trace } from './trace.js?v=k2';
-import { drop } from './kid.js?v=k2';
+import { $, $$, store, speak, blip, reduced, T } from './core.js?v=k3';
+import { me, start, poke, say } from './teacher.js?v=k3';
+import { LETTERS, readOut, PICS } from './data.js?v=k3';
+import { Trace } from './trace.js?v=k3';
+import { drop, stuck, wiggle, age } from './kid.js?v=k3';
 start('#s-let');
-const full = new Set(store.get('letters', []).filter((c) => LETTERS.some((l) => l.ch === c))), all = $$('.mould'), ex = $('#ex'); let cur;
+const full = new Set(store.get('letters', []).filter((c) => LETTERS.some((l) => l.ch === c))), all = $$('.moulds .mould'), ex = $('#ex'); let cur;
 const tell = (t) => ($('#sl-say').textContent = Array.isArray(t) ? T(...t) : t);
 const count = () => { $('#cnt').textContent = full.size; all.forEach((m) => m.classList.toggle('full', full.has(m.dataset.v))); };
 const hear = () => { const p = speak(readOut(cur)); me?.w.talk(1.6); return p; };
@@ -21,3 +21,29 @@ $('#wipe').addEventListener('click', () => { tr.wipe(); tell(['পরিষ্�
 poke('#hit-let', () => { hear(); say([`${cur.ch}-তে ${cur.ex}!`, `<b lang="bn">${cur.ch}</b>, as in <b lang="bn">${cur.ex}</b>.`]); });
 addEventListener('ui', () => card());
 count(); open((LETTERS.find((l) => !full.has(l.ch)) || LETTERS[0]).ch, false, true);
+
+/* ---------- which letter does it start with? A picture, and two to four letters to choose from ---------- */
+const fl = $('#first');
+if (fl) {
+  const has = (c) => LETTERS.some((l) => l.ch === c), ODD = ['ং', 'ঃ', 'ঁ', 'ৎ', 'ঙ', 'ঞ', 'ড়', 'ঢ়', 'য়'];
+  const POOL = Object.values(PICS).filter((p) => has(p.bn[0])), OTHER = LETTERS.map((l) => l.ch).filter((c) => !ODD.includes(c));
+  const opts = $('#fl-opts'), img = $('img', $('#fl-pic')), cap = $('#fl-w'), line = (t) => ($('#fl-say').innerHTML = T(...t)); let w, right = 0, busy = false, last, seen = false;
+  const mix = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const ask = () => { line([`এটা <b lang="bn">${w.bn}</b>। কোন অক্ষর দিয়ে শুরু?`, `This is <b lang="bn">${w.bn}</b> (${w.en}). Which letter does it start with?`]); speak(`${w.bn}। ${w.bn} কোন অক্ষর দিয়ে শুরু?`); };
+  const round = (quiet) => {
+    busy = false; do { w = POOL[Math.floor(Math.random() * POOL.length)]; } while (POOL.length > 1 && w === last); last = w; const c = w.bn[0];
+    const pick = mix([c, ...mix(OTHER.filter((x) => x !== c)).slice(0, age().choices - 1)]);
+    img.src = w.img; cap.textContent = ''; cap.classList.remove('on'); opts.style.setProperty('--n', pick.length);
+    opts.innerHTML = pick.map((x) => `<button type="button" class="mould full fl-o" data-v="${x}" aria-label="${x}"><span lang="bn">${x}</span></button>`).join('');
+    $$('.fl-o', opts).forEach((b) => b.addEventListener('click', () => answer(b))); if (quiet) line([`এটা <b lang="bn">${w.bn}</b>। কোন অক্ষর দিয়ে শুরু?`, `This is <b lang="bn">${w.bn}</b> (${w.en}). Which letter does it start with?`]); else ask();
+  };
+  const answer = async (b) => {
+    if (busy) return; const c = w.bn[0];
+    if (b.dataset.v === c) { busy = true; right++; b.classList.add('yes'); cap.textContent = w.bn; cap.classList.add('on'); blip([520, 660, 880], 0.08); me?.w.feel('happy', 'up', 1.2); if (right % 5 === 0) drop('first', b); line([`হ্যাঁ! <b lang="bn">${c}</b>-তে <b lang="bn">${w.bn}</b>!`, `Yes! <b lang="bn">${w.bn}</b> starts with <b lang="bn">${c}</b>.`]); await speak(`হ্যাঁ! ${c}-তে ${w.bn}!`); setTimeout(() => round(), 1500); }
+    else { b.classList.add('no'); b.disabled = true; blip([220, 160], 0.12, 'square'); line([`এটা <b lang="bn">${b.dataset.v}</b>। আবার দেখো।`, `That is <b lang="bn">${b.dataset.v}</b>. Look again.`]); speak(`এটা ${b.dataset.v}।`); }
+  };
+  new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was && !busy) ask(); }, { threshold: 0.5 }).observe(fl);
+  addEventListener('ui', () => w && line([`এটা <b lang="bn">${w.bn}</b>। কোন অক্ষর দিয়ে শুরু?`, `This is <b lang="bn">${w.bn}</b> (${w.en}). Which letter does it start with?`]));
+  stuck({ again: () => seen && !busy && ask(), hint: () => seen && !busy && wiggle($(`.fl-o[data-v="${w.bn[0]}"]`, opts)) }).start();
+  round(true);
+}

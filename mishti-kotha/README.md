@@ -15,13 +15,15 @@ A Bangla play app for children from two to ten, in Bangladesh and abroad. The te
 - **Rhymes** (`rhymes.html`): five rhymes. Each line lights up as it is read, and can be read slowly.
 - **Game** (`lesson.html`): ten short rounds of feeding, finding, counting, letters and colours.
 - **Make a sweet** (`maker.html`): pick a sweet, eyes, a hat, a temper and a name. It becomes the teacher on every page.
+- **Which letter does it start with?** (bottom of `letters.html`): a picture, and two to four letters; tap the one its name starts with.
+- **Which plate has more?** (bottom of `numbers.html`): two plates of sweets; tap the one with more. The oldest are sometimes asked for fewer.
 - **The sweet jar**: every finished thing drops a sweet into the jar in the header: a laddu for a letter, a chomchom for counting right, a kalojam for five pictures found, a roshmalai for a whole rhyme, a shondesh for the game. The home page shows the jar and what each sweet was for.
 
-Made for children who cannot read yet. If a child does nothing for a while, Golla asks again; a little later the right answer jiggles. A wrong answer shakes and stays, and is never the end. For the youngest, and on devices with no Bangla voice, Golla's request on the home page shows a picture too.
+Made for children who cannot read yet. If a child does nothing for a while, Golla asks again; a little later the right answer jiggles. A wrong answer shakes and stays, and is never the end. For the youngest, Golla's requests show the picture too. On devices with no Bangla voice, older children see a close-up of part of the picture (or the colour) in Golla's bubble, so the pictures game and the feeding game can still be played without hearing the word.
 
 ## For grown-ups
 
-`parents.html` opens after a small sum. It shows what has been learnt on this device, the settings (the child's age, language of the page, sound, voice speed, whether the device has a Bangla voice) and the prices. The age changes the games: for 2–4 two answers, counting to five, very forgiving tracing and no scores; for 5–7 three answers; for 8–10 four answers and neat tracing. Everything is kept in the browser, nothing is sent anywhere.
+`parents.html` opens after a small sum. It shows what has been learnt on this device, the settings (the child's age, a break after 10, 20 or 30 minutes of play, language of the page, sound, voice speed, whether the device has a Bangla voice) and the prices. The age changes the games: for 2–4 two answers, counting to five, very forgiving tracing and no scores; for 5–7 three answers; for 8–10 four answers and neat tracing. Everything is kept in the browser, nothing is sent anywhere.
 
 The page text can be Bangla or English (the button in the header). What Golla says is always Bangla.
 

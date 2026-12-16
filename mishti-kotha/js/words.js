@@ -1,8 +1,8 @@
 // Pictures: tap one to hear its name, then play find-it.
-import { $, $$, reduced, speak, blip, shuffle, pick, store, T } from './core.js?v=k2';
-import { me, start, say, poke, line } from './teacher.js?v=k2';
-import { ANIMALS, FRUITS, COLOURS, PICS } from './data.js?v=k2';
-import { drop, stuck, wiggle, age } from './kid.js?v=k2';
+import { $, $$, reduced, speak, blip, shuffle, pick, store, T } from './core.js?v=k3';
+import { me, start, say, poke, line } from './teacher.js?v=k3';
+import { ANIMALS, FRUITS, COLOURS, PICS } from './data.js?v=k3';
+import { drop, stuck, wiggle, age, hint } from './kid.js?v=k3';
 start('#s-words');
 const SET = { animal: ANIMALS, fruit: FRUITS, colour: COLOURS }, li = $$('#cards li'), tabs = $$('#tabs button'), game = $('#game'), find = $('#find'), cards = $('#cards'); let box = 'animal', want = null, right = 0, busy = false;
 const heard = new Set(store.get('heard', []));
@@ -18,9 +18,9 @@ function round() {
   busy = false; const all = SET[box], w = pick(all), four = shuffle([w, ...shuffle(all.filter((x) => x !== w)).slice(0, age().choices - 1)]); want = w;
   choices.innerHTML = four.map((x) => `<button type="button" class="card${x.c ? ' col' : ''}" data-k="${x.k}"${x.c ? ` style="--c:${x.c}"` : ''} aria-label="${T('ছবি', 'Picture')}">${x.c ? `<i class="drop">${x.pic ? `<img src="img/pic/${x.pic}.webp" alt="" width="640" height="640">` : ''}</i>` : `<img src="${x.img}" alt="" width="640" height="640">`}</button>`).join('');
   $$('.card', choices).forEach((b) => b.addEventListener('click', () => answer(b))); choices.style.setProperty('--n', four.length); score.hidden = !age().score;
-  score.textContent = T(`ঠিক হয়েছে: ${right}`, `Right so far: ${right}`); ask();
+  score.textContent = T(`ঠিক হয়েছে: ${right}`, `Right so far: ${right}`); pic = hint(w.c ? w : PICS[w.k] || w); ask();
 }
-const ask = () => say(box === 'colour' ? [`<b lang="bn">${want.bn}</b> রং কোনটা?`, `Which one is <b lang="bn">${want.bn}</b>?`] : [`<b lang="bn">${want.bn}</b> কোথায়?`, `Where is the <b lang="bn">${want.bn}</b>?`]);
+let pic = null; const ask = () => say(box === 'colour' ? [`<b lang="bn">${want.bn}</b> রং কোনটা?`, `Which one is <b lang="bn">${want.bn}</b>?`] : [`<b lang="bn">${want.bn}</b> কোথায়?`, `Where is the <b lang="bn">${want.bn}</b>?`], null, pic);
 async function answer(b) {
   if (busy) return; const x = item(b.dataset.k);
   if (x === want) { busy = true; right++; b.classList.add('yes'); if (right % 5 === 0) drop('find', b); blip([520, 660, 880], 0.08); me?.w.feel('happy', 'up', 1.5); if (me && !reduced && right % 3 === 0) me.w.spin = Math.PI * 2; const y = line('yes'); await say([`${y[0]} ${x.bn}!`, `${y[1]} <b lang="bn">${x.bn}</b>, ${x.en}.`]); setTimeout(round, 900); }

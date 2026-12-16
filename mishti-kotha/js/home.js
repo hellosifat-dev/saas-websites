@@ -1,10 +1,10 @@
 // Home: feed it the fruit it asks for, pick a plate, write a letter, pick a friend, and the grown-ups' door.
-import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak } from './core.js?v=k2';
-import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k2';
-import { CAST, LETTERS, FRUITS, readOut } from './data.js?v=k2';
-import { Trace } from './trace.js?v=k2';
-import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k2';
-import { voices } from './core.js?v=k2';
+import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak } from './core.js?v=k3';
+import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k3';
+import { CAST, LETTERS, FRUITS, readOut } from './data.js?v=k3';
+import { Trace } from './trace.js?v=k3';
+import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k3';
+import { voices } from './core.js?v=k3';
 // the request shows its fruit too, for the youngest and for devices with no Bangla voice
 const hintPic = () => (ageKey() === 's' || !voices().bn ? want.img : null);
 
@@ -62,7 +62,7 @@ const here = () => { const c = innerHeight * 0.55; for (const [s, f] of spots) {
 if (me) { me.next = here; stage.hooks.push(() => { if (me.before || me.bed) return; const s = here(); if (s !== me.slot) { me.eye = null; me.go(s, 0.8); if (s === door) me.w.feel('think', 'chin', 1.6); } }); }
 
 /* ---------- an unattended tour ---------- */
-if (isReel) import('./reel.js?v=k2').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
+if (isReel) import('./reel.js?v=k3').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
 
 /* ---------- stuck in the hero: ask again, then show which fruit ---------- */
 const inHero = () => me?.slot === hero && !busy && document.visibilityState === 'visible' && hero.getBoundingClientRect().bottom > 0;

@@ -262,3 +262,57 @@ body { overscroll-behavior-y: none; }
   .rh-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .by-list { grid-template-columns: 1fr 1fr; }
 }
+/* ---------- round 4: the bubble picture can be a peek at part of a photo, or a drop of colour ---------- */
+.b-peek { display: block; overflow: hidden; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--plum); }
+.b-peek img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.4); display: block; }
+.b-col { display: block; background: var(--c); box-shadow: inset 0 -6px 10px rgba(0,0,0,.18), inset 0 6px 8px rgba(255,255,255,.45), 0 0 0 3px #fff, 0 0 0 5px var(--plum); }
+/* ---------- round 4: which letter does it start with? (letters page) ---------- */
+.first { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.1fr); gap: clamp(24px, 3vw, 48px); align-items: center; padding: 30px var(--gut) 100px; color: #fff; }
+.fl-txt h2 { font: 400 clamp(30px, 3.3vw, 50px)/1.05 var(--disp); margin: 0 0 12px; }
+.fl-txt p { margin: 0 0 14px; max-width: 34ch; }
+.fl-say { font-size: 20px; min-height: 2.8em; background: rgba(255, 255, 255, 0.1); border-radius: 18px; padding: 10px 16px; }
+.fl-pic { margin: 0; position: relative; aspect-ratio: 1; }
+.fl-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; box-shadow: 0 0 0 10px #fff, 0 26px 40px rgba(20, 0, 14, 0.5); }
+.fl-pic figcaption { position: absolute; left: 50%; bottom: -14px; translate: -50% 0; background: #fff; color: var(--plum); font: 400 clamp(26px, 2.6vw, 36px)/1.3 var(--disp); padding: 2px 24px; border-radius: 999px; scale: 0; transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); box-shadow: 0 6px 0 var(--mango); white-space: nowrap; }
+.fl-pic figcaption.on { scale: 1; }
+.first .fl-opts { grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin: 0; padding: clamp(14px, 1.6vw, 22px); }
+.first .fl-o { font-size: clamp(44px, 4.6vw, 78px); padding-top: 4%; }
+.first .fl-o.yes { animation: hop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); outline: 5px solid var(--pista); outline-offset: 3px; }
+.first .fl-o.no { opacity: 0.35; animation: nope 0.4s; }
+@media (max-width: 859px) {
+  .first { grid-template-columns: 1fr; padding: 10px 16px 80px; gap: 26px; }
+  .fl-pic { width: min(64%, 300px); justify-self: center; }
+  .first .fl-o { font-size: clamp(40px, 13vw, 64px); }
+}
+@media (min-width: 600px) and (max-width: 859px) { .first { grid-template-columns: 1fr 1fr; } .fl-txt { grid-column: 1 / -1; } .fl-pic { width: 80%; } }
+/* ---------- round 4: which plate has more? (numbers page) ---------- */
+.first, .more { scroll-margin-top: 90px; }
+.more { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr); gap: clamp(24px, 3vw, 48px); align-items: center; padding: 20px var(--gut) 110px; }
+.mo-txt h2 { font: 400 clamp(30px, 3.3vw, 50px)/1.05 var(--disp); margin: 0 0 12px; }
+.mo-txt p { margin: 0 0 14px; max-width: 34ch; }
+.more .fl-say { background: rgba(255, 255, 255, 0.55); }
+.mo-plates { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 30px); }
+.mo-p { position: relative; border: 0; min-height: 210px; align-content: center; gap: 4px 6px; padding: 26px 22px 30px; max-width: none; cursor: pointer; transition: transform 0.18s; }
+.mo-p img { width: clamp(38px, 4vw, 56px); height: auto; filter: drop-shadow(0 4px 3px rgba(90, 40, 20, 0.35)); }
+.mo-p:hover { transform: translateY(-4px); }
+.mo-n { position: absolute; left: 50%; bottom: -18px; translate: -50% 0; background: var(--plum); color: #fff; font: 400 30px/1.25 var(--disp); padding: 0 16px; border-radius: 999px; scale: 0; transition: scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.mo-plates.shown .mo-n { scale: 1; }
+.mo-p.yes { box-shadow: 0 0 0 6px #2f9e44, inset 0 -6px 10px rgba(90, 60, 30, 0.3); animation: hop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.mo-p.no { animation: nope 0.4s; }
+@media (max-width: 859px) { .more { grid-template-columns: 1fr; padding: 10px 16px 90px; } .mo-p { min-height: 150px; padding: 18px 10px 26px; } .mo-p img { width: clamp(28px, 8vw, 40px); } }
+
+/* ---------- round 4: time for a break ---------- */
+.rest { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: radial-gradient(60% 50% at 50% 40%, #2d2375, var(--night)); color: #fff; animation: restin 0.6s ease-out; }
+.rest[hidden] { display: none; }
+.rest-in { max-width: 30rem; text-align: center; }
+.rest-in img { display: block; margin: 0 auto; width: min(46vw, 220px); height: auto; filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5)); animation: restbob 4s ease-in-out infinite; }
+.rest-in h2 { font: 400 clamp(32px, 6vw, 52px)/1.1 var(--disp); margin: 18px 0 10px; }
+.rest-in p { margin: 0 0 28px; font-size: 19px; opacity: 0.9; }
+.hold { position: relative; overflow: hidden; border: 0; border-radius: 999px; padding: 14px 26px; font: 600 17px var(--ui); color: var(--plum); background: #fff; box-shadow: 0 6px 0 var(--mango); }
+.hold i { position: absolute; inset: 0; background: var(--pista); transform: scaleX(0); transform-origin: left; }
+.hold.on i { transform: scaleX(1); transition: transform 2s linear; }
+.hold span { position: relative; }
+.resting { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .rest, .rest-in img { animation: none; } }
+@keyframes restin { from { opacity: 0; } }
+@keyframes restbob { 50% { transform: translateY(-10px) rotate(-3deg); } }

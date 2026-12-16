@@ -1,5 +1,5 @@
 // What every children's page shares: the child's age, the sweet jar, help when a child is stuck, and a shower of sweets.
-import { $, $$, store, blip, reduced, T } from './core.js?v=k2';
+import { $, $$, store, blip, reduced, T, voices } from './core.js?v=k3';
 
 /* ---------- age, set by a grown-up in the parents' room ---------- */
 export const AGES = {
@@ -11,16 +11,23 @@ export const ageKey = () => (AGES[store.get('age', 'm')] ? store.get('age', 'm')
 export const age = () => AGES[ageKey()];
 document.documentElement.dataset.age = ageKey();
 
+/* ---------- a picture in Golla's bubble when the words can't be heard ----------
+   The youngest always see the picture. Older children on a device with no Bangla voice see a peek at part of it, so it is still a game. */
+export function hint(w) {
+  if (!w) return null; const s = ageKey() === 's'; if (!s && voices().bn) return null; if (w.c) return { c: w.c };
+  const img = w.img || w.pic; if (!img) return null; return s ? img : { src: img, x: Math.round(32 + Math.random() * 36), y: Math.round(32 + Math.random() * 36) };
+}
+
 /* ---------- the sweet jar: every finished thing drops a sweet in ---------- */
 export const JAR = {
   golla: { img: 'img/ball.webp', bn: 'রসগোল্লা', en: 'Rosogolla', why: ['ফল খাওয়ালে', 'for feeding fruit'] },
-  laddu: { img: 'img/s-laddu.webp', bn: 'লাড্ডু', en: 'Laddu', why: ['অক্ষর লিখলে', 'for a letter written'] },
-  chomchom: { img: 'img/s-chomchom.webp', bn: 'চমচম', en: 'Chomchom', why: ['ঠিকঠাক গুনলে', 'for counting right'] },
+  laddu: { img: 'img/s-laddu.webp', bn: 'লাড্ডু', en: 'Laddu', why: ['অক্ষর লিখলে বা চিনলে', 'for a letter written or found'] },
+  chomchom: { img: 'img/s-chomchom.webp', bn: 'চমচম', en: 'Chomchom', why: ['ঠিকঠাক গুনলে বা মেলালে', 'for counting or comparing right'] },
   kalojam: { img: 'img/s-kalojam.webp', bn: 'কালোজাম', en: 'Kalojam', why: ['পাঁচটা ছবি খুঁজে পেলে', 'for five pictures found'] },
   malai: { img: 'img/s-malai.webp', bn: 'রসমালাই', en: 'Roshmalai', why: ['পুরো ছড়া শুনলে', 'for a whole rhyme'] },
   shondesh: { img: 'img/s-shondesh.webp', bn: 'সন্দেশ', en: 'Shondesh', why: ['খেলা শেষ করলে', 'for finishing the game'] },
 };
-const FROM = { feed: 'golla', letter: 'laddu', number: 'chomchom', find: 'kalojam', rhyme: 'malai', game: 'shondesh' };
+const FROM = { feed: 'golla', letter: 'laddu', first: 'laddu', more: 'chomchom', number: 'chomchom', find: 'kalojam', rhyme: 'malai', game: 'shondesh' };
 export const jar = () => ({ ...Object.fromEntries(Object.keys(JAR).map((k) => [k, 0])), ...store.get('jar', {}) });
 export const total = () => Object.values(jar()).reduce((a, b) => a + b, 0);
 export const bnNum = (n) => String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
@@ -70,3 +77,22 @@ export function pile(el, list) {
   el.innerHTML = ''; shown.forEach((k, i) => { const im = new Image(); im.src = JAR[k].img; im.alt = ''; im.loading = 'lazy'; const row = Math.floor(i / 6), col = i % 6, j = ((i * 53) % 9) - 4; im.style.left = (col * 15.5 + (row % 2) * 7 + 1 + j * 0.5) + '%'; im.style.bottom = (row * 10.5 + Math.abs(j) * 0.6) + '%'; im.style.rotate = ((i * 47) % 70 - 35) + 'deg'; im.style.zIndex = row; el.append(im); });
   if (list) list.innerHTML = Object.entries(JAR).map(([k, s]) => `<li><img src="${s.img}" alt="" width="160" height="160" loading="lazy"><span><b lang="bn">${s.bn}</b> <small>${T(s.why[0], s.why[1])}</small></span><output>${bnNum(j[k])}</output></li>`).join('');
 }
+
+/* ---------- time for a break: after the minutes a grown-up chose, Golla asks for a rest ----------
+   Play time counts only while the page is in front, across pages, for this visit. A grown-up holds the button to carry on. */
+(() => {
+  const mins = +store.get('break', 0), cls = document.body.classList; if (!mins || cls.contains('p-par') || cls.contains('p-reel')) return;
+  const K = 'mishti-play', got = () => +sessionStorage.getItem(K) || 0; let shown = false;
+  setInterval(() => { if (document.hidden || shown) return; const t = got() + 5; sessionStorage.setItem(K, t); if (t >= mins * 60) rest(); }, 5000);
+  function rest() {
+    shown = true; const d = document.createElement('div'); d.className = 'rest'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'rest-h');
+    d.innerHTML = `<div class="rest-in"><img src="img/golla.webp" alt="" width="320" height="320"><h2 id="rest-h">${T('চলো একটু বিশ্রাম নিই', 'Time for a little rest')}</h2><p>${T('চোখ দুটো একটু জিরোক। একটু পানি খাও, হাত-পা নাড়াও। পরে আবার খেলব!', 'Let your eyes rest. Have some water, stretch your arms and legs. We can play again later!')}</p><button type="button" class="hold" id="rest-go"><i></i><span>${T('বড়রা: চেপে ধরে রাখুন', 'Grown-ups: press and hold')}</span></button></div>`;
+    document.body.append(d); document.documentElement.classList.add('resting'); blip([660, 520, 390], 0.06);
+    try { speechSynthesis.cancel(); } catch { /* no voice */ }
+    const b = d.querySelector('#rest-go'); let h; b.focus({ preventScroll: true });
+    const go = () => { b.classList.add('on'); h = setTimeout(() => { sessionStorage.setItem(K, '0'); d.hidden = true; d.replaceChildren(); document.documentElement.classList.remove('resting'); shown = false; }, 2000); };
+    const stop = () => { b.classList.remove('on'); clearTimeout(h); };
+    b.addEventListener('pointerdown', go); b.addEventListener('pointerup', stop); b.addEventListener('pointerleave', stop); b.addEventListener('pointercancel', stop);
+    b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) go(); }); b.addEventListener('keyup', stop);
+  }
+})();

@@ -1,7 +1,7 @@
 // Make a teacher. The result is kept in this browser and then teaches on every page.
-import { $, $$, store, blip, pick, save, esc, reduced, T } from './core.js?v=k2';
-import { stage, spec, me, start, say, line } from './teacher.js?v=k2';
-import { KINDS, EYES, HATS, MOODS } from './kinds.js?v=k2';
+import { $, $$, store, blip, pick, save, esc, reduced, T } from './core.js?v=k3';
+import { stage, spec, me, start, say, line } from './teacher.js?v=k3';
+import { KINDS, EYES, HATS, MOODS } from './kinds.js?v=k3';
 start('#s-maker'); const name = $('#mk-n'), said = $('#mk-said'), grp = { kind: $('#o-kind'), eyes: $('#o-eyes'), hat: $('#o-hat'), mood: $('#o-mood') }, ok = { kind: Object.keys(KINDS), eyes: Object.keys(EYES), hat: HATS, mood: Object.keys(MOODS) }, short = { kind: 'k', eyes: 'e', hat: 'h', mood: 'm' };
 const sp = new URLSearchParams(location.search); for (const k in ok) { const v = sp.get(short[k]); if (ok[k].includes(v)) spec[k] = v; } if (sp.get('n')) spec.name = sp.get('n').slice(0, 14);
 function show(fx) { for (const k in grp) $$('button', grp[k]).forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === spec[k])); const n = spec.name || T('এখনও নাম নেই', 'No name yet'); $('#mk-name').textContent = n; document.body.style.setProperty('--bg', KINDS[spec.kind].page); $('#mk-note').innerHTML = `<span lang="bn">${KINDS[spec.kind].bn}</span>. ${T(KINDS[spec.kind].nb, KINDS[spec.kind].note)}`; if (me) me.w.wear({ ...spec }); if (fx && me) { me.w.feel(fx === 'mood' ? { cheeky: 'happy', shy: 'shut', sleepy: 'yawn', strict: 'cross' }[spec.mood] : 'wow', fx === 'mood' ? { cheeky: 'up', shy: 'cover', sleepy: 'yawn', strict: 'cross' }[spec.mood] : 'up', 1.4); if (!reduced && fx !== 'mood') me.w.spin = Math.PI * 2; blip([440, 600], 0.07); } }

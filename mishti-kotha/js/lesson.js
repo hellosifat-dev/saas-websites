@@ -1,8 +1,8 @@
 // The feeding game. Ten little rounds of five kinds. A wrong answer is never the end: try again until it is right.
-import { $, $$, reduced, blip, speak, store, shuffle, pick, T } from './core.js?v=k2';
-import { me, start, say, line, poke, spec } from './teacher.js?v=k2';
-import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k2';
-import { drop, stuck, wiggle, rain, age } from './kid.js?v=k2';
+import { $, $$, reduced, blip, speak, store, shuffle, pick, T } from './core.js?v=k3';
+import { me, start, say, line, poke, spec } from './teacher.js?v=k3';
+import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k3';
+import { drop, stuck, wiggle, rain, age, hint } from './kid.js?v=k3';
 start('#s-lesson');
 const q = $('#q'), jar = $('#l-bar'), bn = (s) => `<b lang="bn">${s}</b>`, few = (a, w, k = age().choices) => shuffle([w, ...shuffle(a.filter((x) => x !== w)).slice(0, k - 1)]);
 const withPic = LETTERS.filter((l) => l.pic && !l.pic.includes('golla') && l.ch !== 'ঙ');
@@ -12,23 +12,23 @@ const digits = (v) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭�
 const bar = () => { jar.style.setProperty('--v', n / ORDER.length); jar.setAttribute('aria-valuenow', n); $('span', jar).textContent = `${digits(n)} / ১০`; };
 const pic = (w) => `<img src="${w.img}" alt="" width="640" height="640">`;
 const KINDS = {
-  feed() { const w = pick(FRUITS); return { ask: [`আমাকে ${bn(w.bn)} দাও!`, `Give me ${bn(w.bn)}!`], opts: few(FRUITS, w).map((x) => ({ ok: x === w, html: pic(x), w: x })), yes: w }; },
-  find() { const w = pick(ANIMALS); return { ask: [`${bn(w.bn)} কোথায়?`, `Where is the ${bn(w.bn)}?`], opts: few(ANIMALS, w).map((x) => ({ ok: x === w, html: pic(x), w: x })), yes: w }; },
+  feed() { const w = pick(FRUITS); return { ask: [`আমাকে ${bn(w.bn)} দাও!`, `Give me ${bn(w.bn)}!`], opts: few(FRUITS, w).map((x) => ({ ok: x === w, html: pic(x), w: x })), yes: w, pic: hint(w) }; },
+  find() { const w = pick(ANIMALS); return { ask: [`${bn(w.bn)} কোথায়?`, `Where is the ${bn(w.bn)}?`], opts: few(ANIMALS, w).map((x) => ({ ok: x === w, html: pic(x), w: x })), yes: w, pic: hint(w) }; },
   count() { const k = 2 + Math.floor(Math.random() * 4), w = NUMS[k - 1]; return { ask: ['কয়টা মিষ্টি?', 'How many sweets?'], show: `<div class="balls">${'<img src="img/ball.webp" alt="" width="200" height="200">'.repeat(k)}</div>`, opts: few(NUMS.slice(0, 7), w).map((x) => ({ ok: x === w, html: `<b class="dg" lang="bn">${x.d}</b><small lang="bn">${x.bn}</small>`, w: x })), yes: w }; },
   letter() { const l = pick(withPic); return { ask: [`${bn(l.ch)}-তে কী?`, `What starts with ${bn(l.ch)}?`], show: `<b class="big" lang="bn">${l.ch}</b>`, opts: few(withPic, l).map((x) => ({ ok: x === l, html: `<img src="${x.pic}" alt="" width="640" height="640">`, w: { bn: x.ex, en: x.en } })), yes: { bn: `${l.ch}-তে ${l.ex}`, en: l.en }, hear: l.ch }; },
-  colour() { const w = pick(COLOURS); return { ask: [`${bn(w.bn)} রং কোনটা?`, `Which one is ${bn(w.bn)}?`], opts: few(COLOURS, w).map((x) => ({ ok: x === w, html: `<i class="drop" style="--c:${x.c}"></i>`, w: x })), yes: w }; },
+  colour() { const w = pick(COLOURS); return { ask: [`${bn(w.bn)} রং কোনটা?`, `Which one is ${bn(w.bn)}?`], opts: few(COLOURS, w).map((x) => ({ ok: x === w, html: `<i class="drop" style="--c:${x.c}"></i>`, w: x })), yes: w, pic: hint(w) }; },
 };
 function next() {
   slip = false; if (n >= ORDER.length) return end(); now = KINDS[ORDER[n]]();
   q.innerHTML = `<h2>${T(...now.ask)}</h2>${now.show || ''}<div class="opt3" role="group" aria-label="${T('উত্তর', 'Answers')}"></div><button type="button" class="hear-q" id="hear-q">${T('আবার শোনো', 'Hear it again')}</button>`;
   const g = $('.opt3', q); g.style.setProperty('--n', now.opts.length); for (const o of now.opts) { const b = document.createElement('button'); b.type = 'button'; b.className = 'op3'; b.dataset.ok = o.ok ? '1' : ''; b.innerHTML = o.html; b.setAttribute('aria-label', `${o.w.bn}${o.w.en ? ', ' + o.w.en : ''}`); b.addEventListener('click', () => answer(b, o)); g.append(b); }
-  $('#hear-q').addEventListener('click', () => say(now.ask)); say(now.ask);
+  $('#hear-q').addEventListener('click', () => say(now.ask, null, now.pic)); say(now.ask, null, now.pic);
   if (n) { const h = $('h2', q); h.tabIndex = -1; h.style.outline = 'none'; h.focus({ preventScroll: true }); }
   if (!reduced) q.animate([{ transform: 'translateX(60px) rotate(2deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1.2)' });
 }
 function answer(b, o) {
   if (o.ok) { if (!slip) clean++; n++; bar(); $$('button', q).forEach((x) => (x.disabled = true)); b.classList.add('yes'); me?.w.feel('happy', 'up', 1.5); if (me && !reduced && spec.mood !== 'sleepy') me.w.spin = Math.PI * 2; blip([520, 660, 880], 0.08); const y = line('yes'); say([`${y[0]} ${bn(now.yes.bn)}!`, `${y[1]} ${bn(now.yes.bn)}${now.yes.en ? `, ${now.yes.en}` : ''}.`]); setTimeout(next, 2300); }
-  else { slip = true; b.classList.add('no'); b.disabled = true; me?.w.feel('spit', 'rest', 1.1); me?.w.pokeSq(-0.9); blip([220, 160], 0.12, 'square'); say(line('no', { w: o.w.bn, e: o.w.en }), () => say(now.ask)); }
+  else { slip = true; b.classList.add('no'); b.disabled = true; me?.w.feel('spit', 'rest', 1.1); me?.w.pokeSq(-0.9); blip([220, 160], 0.12, 'square'); say(line('no', { w: o.w.bn, e: o.w.en }), () => say(now.ask, null, now.pic)); }
 }
 function end() {
   const past = store.get('games', 0) + 1; store.set('games', past); rain(); setTimeout(() => drop('game', $('.res', q)), 600); store.set('lesson', { clean, at: Date.now() });
@@ -36,8 +36,8 @@ function end() {
   $('#again').addEventListener('click', () => { n = 0; clean = 0; bar(); next(); }); me?.w.feel('happy', 'wave', 2.4); say(clean > 5 ? ['খুব ভালো খেলেছ!', 'You played so well!'] : ['শেষ! আবার খেলবে?', 'Finished! Play again?']);
 }
 poke('#hit-lesson', () => say(now?.ask || line('poke')));
-let first = true; addEventListener('pointerdown', () => { if (first && now) { first = false; say(now.ask); } }, { once: true });
+let first = true; addEventListener('pointerdown', () => { if (first && now) { first = false; say(now.ask, null, now.pic); } }, { once: true });
 bar(); setTimeout(() => me?.w.feel('happy', 'wave', 1.6), 300); next(); void speak;
 
 /* ---------- stuck: ask again, then show which one ---------- */
-stuck({ again: () => now && n < ORDER.length && say(now.ask), hint: () => n < ORDER.length && wiggle($('.op3[data-ok="1"]:not(:disabled)', q)) }).start();
+stuck({ again: () => now && n < ORDER.length && say(now.ask, null, now.pic), hint: () => n < ORDER.length && wiggle($('.op3[data-ok="1"]:not(:disabled)', q)) }).start();

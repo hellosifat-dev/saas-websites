@@ -1,8 +1,8 @@
 // The parents' room: a small sum at the door, then progress, settings and prices.
-import { $, $$, store, T, ui, setUi, soundOn, setSound, voices, speak, blip, rate } from './core.js?v=k2';
-import { me, start, say } from './teacher.js?v=k2';
-import { LETTERS, ANIMALS, FRUITS, COLOURS, RHYMES } from './data.js?v=k2';
-import { ageKey, total } from './kid.js?v=k2';
+import { $, $$, store, T, ui, setUi, soundOn, setSound, voices, speak, blip, rate } from './core.js?v=k3';
+import { me, start, say } from './teacher.js?v=k3';
+import { LETTERS, ANIMALS, FRUITS, COLOURS, RHYMES } from './data.js?v=k3';
+import { ageKey, total } from './kid.js?v=k3';
 const gate = $('#gate'), room = $('#room'), bnd = (v) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]), num = (s) => +String(s).trim().replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 start('#s-gate');
 
@@ -25,7 +25,7 @@ let sure = false; $('#wipe-all').addEventListener('click', (e) => { if (!sure) {
 
 /* ---------- settings ---------- */
 const seg = (id, v) => $$(`#${id} button`).forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === String(v)));
-function segs() { seg('s-age', ageKey()); ageNote(); seg('s-ui', ui); seg('s-snd', soundOn() ? 1 : 0); const r = $('#s-rate'); r.value = rate(); $('#rate-o').textContent = `${Math.round(rate() * 100)}%`; }
+function segs() { seg('s-brk', String(store.get('break', 0))); seg('s-age', ageKey()); ageNote(); seg('s-ui', ui); seg('s-snd', soundOn() ? 1 : 0); const r = $('#s-rate'); r.value = rate(); $('#rate-o').textContent = `${Math.round(rate() * 100)}%`; }
 $$('#s-ui button').forEach((x) => x.addEventListener('click', () => { setUi(x.dataset.v); fill(); }));
 $$('#s-snd button').forEach((x) => x.addEventListener('click', () => { setSound(x.dataset.v === '1'); segs(); }));
 $('#s-rate').addEventListener('input', (e) => { store.set('rate', +e.target.value); $('#rate-o').textContent = `${Math.round(+e.target.value * 100)}%`; });
@@ -44,4 +44,5 @@ addEventListener('ui', () => { if (!room.hidden) fill(); });
 /* ---------- the child's age changes how hard the games are ---------- */
 const NOTE = { s: ['দুটো করে উত্তর, এক থেকে পাঁচ পর্যন্ত গোনা, লেখায় অনেক ছাড়, কোনো নম্বর নেই। অনুরোধের সাথে ছবিও দেখায়।', 'Two answers to choose from, counting to five, very forgiving tracing, no scores. Requests also show a picture.'], m: ['তিনটে করে উত্তর, দশ পর্যন্ত গোনা, সাধারণ লেখা।', 'Three answers to choose from, counting to ten, normal tracing.'], l: ['চারটে করে উত্তর, দশ পর্যন্ত গোনা, লেখা মিলতে হবে ভালো করে।', 'Four answers to choose from, counting to ten, tracing has to be neat.'] };
 function ageNote() { const n = $('#age-note'); if (n) n.textContent = T(...NOTE[ageKey()]); }
+$$('#s-brk button').forEach((x) => x.addEventListener('click', () => { store.set('break', +x.dataset.v); sessionStorage.setItem('mishti-play', '0'); segs(); blip([520, 700], 0.07); }));
 $$('#s-age button').forEach((x) => x.addEventListener('click', () => { store.set('age', x.dataset.v); document.documentElement.dataset.age = x.dataset.v; segs(); blip([520, 700], 0.07); }));
