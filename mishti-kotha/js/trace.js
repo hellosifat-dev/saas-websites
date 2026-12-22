@@ -1,7 +1,7 @@
 // A slate you write on with syrup. It compares what you drew with the letter and shows the part you forgot.
-import { blip, reduced } from './core.js?v=k5';
-import { age } from './kid.js?v=k5';
-import { SAY } from './lines.js?v=k5';
+import { blip, reduced } from './core.js?v=k6';
+import { age } from './kid.js?v=k6';
+import { SAY } from './lines.js?v=k6';
 const FONT = '"Mina"', M = 110;
 export class Trace {
   constructor(c, { pen, done, say }) {

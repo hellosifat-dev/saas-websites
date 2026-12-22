@@ -1,7 +1,7 @@
 // A sweet with a temperament: a real rosogolla with a face pressed into it. Its moods are in how it sits, sinks, leans, wobbles and hops.
 import * as THREE from '../vendor/three.min.js';
-import { KINDS, EYES, MOODS, DEFAULT } from './kinds.js?v=k5';
-import { crust, dress, syrup, clay, wonky, lumps } from './skin.js?v=k5';
+import { KINDS, EYES, MOODS, DEFAULT } from './kinds.js?v=k6';
+import { crust, dress, syrup, clay, wonky, lumps } from './skin.js?v=k6';
 const { PI, sin, cos, min, max, abs, hypot } = Math;
 const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), mix = (a, b, k) => a + (b - a) * k, rnd = (a, b) => a + Math.random() * (b - a);
 

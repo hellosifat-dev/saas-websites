@@ -1,5 +1,5 @@
 // Shared by every page: helpers, the syrup menu, forms, small sounds and page transitions.
-import * as rec from './voice.js?v=k5';
+import * as rec from './voice.js?v=k6';
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;

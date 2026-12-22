@@ -3,13 +3,6 @@
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- header: language, sound, the grown-ups' door ---------- */
-#nav .ui-btn { font-size: 17px; font-weight: 700; }
-#sound { gap: 7px; } #sound .sp { width: 21px; height: 21px; flex: none; } #sound[aria-pressed="false"] .w { opacity: 0; } #sound[aria-pressed="false"] { opacity: 0.7; }
-#nav a.grown { gap: 7px; font-size: 16px; font-weight: 600; } .lk { width: 15px; height: 15px; flex: none; }
-#nav a:nth-of-type(7) { --n: 6; }
-@media (min-width: 860px) { #nav a.grown { margin-left: 6px; box-shadow: inset 0 0 0 2px currentColor; opacity: 0.75; } #nav a.grown:hover { opacity: 1; } }
-@media (min-width: 860px) and (max-width: 1240px) { #nav a, #nav > button { padding-inline: 8px; font-size: 18px; } #sound span, #nav a.grown span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #nav a.grown { padding-inline: 12px; } }
-@media (max-width: 859px) { #nav .ui-btn, #sound, #nav a.grown { font-size: 24px; min-height: 52px; } #sound .sp { width: 28px; height: 28px; } .lk { width: 22px; height: 22px; } }
 
 /* ---------- home: fruit to feed ---------- */
 .bite.pic { --s: clamp(112px, 10.6vw, 168px); padding: 0; place-content: end center; background: #fff; overflow: hidden; }
@@ -110,7 +103,6 @@
 
 /* ---------- rhymes ---------- */
 .p-rhy { background: radial-gradient(70% 50% at 80% 0%, rgba(140, 130, 255, 0.28), transparent 70%), var(--wall, none), var(--night); --fd: var(--night); color: #fff; }
-@media (min-width: 860px) { .p-rhy .logo, .p-rhy #nav a, .p-rhy #nav > button { color: #fff; } .p-rhy #nav a[aria-current] { color: var(--plum); } }
 .rhy { position: relative; min-height: max(760px, 100svh); padding: 110px var(--gut) 90px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 30px 4vw; align-items: start; }
 .rh-txt p { margin: 14px 0 24px; max-width: 24em; opacity: 0.9; }
 .rh-list { display: grid; gap: 10px; } .rh-list button { width: 100%; text-align: left; border: 0; border-radius: 24px 20px 26px 18px; padding: 12px 20px 9px; background: rgba(255, 255, 255, 0.1); color: #fff; display: grid; transition: background 0.2s, transform 0.2s; }
@@ -252,7 +244,7 @@ body { overscroll-behavior-y: none; }
 [data-age="s"] .res > p, [data-age="s"] #score { display: none; }
 @media (min-width: 860px) and (max-width: 1240px) { .lesson { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } }
 /* ---------- round 3: tablets held upright (600–859px) and phones ---------- */
-@media (max-width: 859px) { .p-rhy .head .logo { color: var(--plum); } .num .nu-card { align-self: stretch; } .by-art { width: min(76%, 320px); margin-inline: auto; } }
+@media (max-width: 859px) { .num .nu-card { align-self: stretch; } .by-art { width: min(76%, 320px); margin-inline: auto; } }
 @media (min-width: 600px) and (max-width: 859px) {
   .choices { grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); }
   .num { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
@@ -341,7 +333,7 @@ body { overscroll-behavior-y: none; }
 /* the speed slider in the shop's own materials */
 #s-rate { -webkit-appearance: none; appearance: none; height: 44px; background: none; } #s-rate::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: #ecdcc7; box-shadow: inset 0 1px 3px rgba(74, 16, 48, 0.3); } #s-rate::-moz-range-track { height: 12px; border-radius: 6px; background: #ecdcc7; } #s-rate::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -11px; border-radius: 50%; border: 0; background: url(../img/ball.webp) 50% / 128% no-repeat, #fff; box-shadow: 0 3px 5px rgba(74, 16, 48, 0.45); } #s-rate::-moz-range-thumb { width: 34px; height: 34px; border-radius: 50%; border: 0; background: url(../img/ball.webp) 50% / 128% no-repeat, #fff; box-shadow: 0 3px 5px rgba(74, 16, 48, 0.45); }
 @media (max-width: 859px) { .set .seg { justify-self: start; } .board .sl-say { left: 28px; max-width: calc(100% - 140px); } .h-txt .do { order: 4; margin-top: 22px; } .h-txt p { order: 5; margin: 18px 4px 0; } }
-.hear-q { min-height: 46px; } @media (min-width: 860px) and (max-width: 1180px) { #nav a, #nav > button { min-width: 42px; text-align: center; justify-content: center; padding-inline: 7px; } .head .logo { flex: none; } }
+.hear-q { min-height: 46px; }
 @media (min-width: 860px) { .nu-pick { display: grid; grid-template-columns: repeat(5, 78px); justify-content: start; } .nu-pick button { width: auto; } }
 @media (min-width: 860px) and (max-width: 1040px) { .pa-grid { grid-template-columns: minmax(0, 1fr); } .nu-pick { grid-template-columns: repeat(5, minmax(0, 68px)); } }
 @media (max-width: 859px) {

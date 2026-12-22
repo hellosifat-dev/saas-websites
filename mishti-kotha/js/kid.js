@@ -1,5 +1,5 @@
 // What every children's page shares: the child's age, the sweet jar, help when a child is stuck, and a shower of sweets.
-import { $, $$, store, blip, reduced, T, canSay, hush } from './core.js?v=k5';
+import { $, $$, store, blip, reduced, T, canSay, hush } from './core.js?v=k6';
 
 /* ---------- age, set by a grown-up in the parents' room ---------- */
 export const AGES = {

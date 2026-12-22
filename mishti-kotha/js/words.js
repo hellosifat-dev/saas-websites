@@ -1,10 +1,10 @@
 // Pictures: tap one to hear its name, then play find-it.
-import { $, $$, reduced, speak, blip, shuffle, pick, store, T } from './core.js?v=k5';
-import { me, start, say, poke, line } from './teacher.js?v=k5';
-import { ANIMALS, FRUITS, COLOURS, PICS } from './data.js?v=k5';
-import { drop, stuck, wiggle, age, hint, bnNum } from './kid.js?v=k5';
-import { where, SAY } from './lines.js?v=k5';
-import { note as learn, one } from './know.js?v=k5';
+import { $, $$, reduced, speak, blip, shuffle, pick, store, T } from './core.js?v=k6';
+import { me, start, say, poke, line } from './teacher.js?v=k6';
+import { ANIMALS, FRUITS, COLOURS, PICS } from './data.js?v=k6';
+import { drop, stuck, wiggle, age, hint, bnNum } from './kid.js?v=k6';
+import { where, SAY } from './lines.js?v=k6';
+import { note as learn, one } from './know.js?v=k6';
 start('#s-words');
 const SET = { animal: ANIMALS, fruit: FRUITS, colour: COLOURS }, li = $$('#cards li'), tabs = $$('#tabs button'), game = $('#game'), find = $('#find'), cards = $('#cards'); let box = 'animal', want = null, right = 0, busy = false, slip = false;
 const heard = new Set(store.get('heard', []));
