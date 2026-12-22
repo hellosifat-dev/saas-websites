@@ -1,10 +1,10 @@
 // Keeps Mishti Kotha working without internet once it has been opened.
 // Pages, styles and code: the network first, so changes arrive; the saved copy when offline.
 // Pictures, textures and fonts: the saved copy first, saved the first time they are seen.
-const V = 'mk-k6', CODE = `${V}-code`, PICS = `${V}-pics`, VOICE = 'mk-voice'; // the voice clips stay when the code changes: each has its own number
+const V = 'mk-k7', CODE = `${V}-code`, PICS = `${V}-pics`, VOICE = 'mk-voice'; // the voice clips stay when the code changes: each has its own number
 const PAGES = ['index', 'letters', 'numbers', 'words', 'rhymes', 'lesson', 'today', 'games', 'maker', 'parents', '404'].map((p) => `${p}.html`);
-const CSS = ['style', 'pages', 'kids', 'today', 'app'].map((c) => `css/${c}.css?v=k6`);
-const JS = ['core', 'voice', 'voices', 'lines', 'know', 'kid', 'data', 'kinds', 'skin', 'sweet', 'stage', 'teacher', 'trace', 'home', 'letters', 'numbers', 'words', 'rhymes', 'lesson', 'games', 'today', 'shelf', 'maker', 'parents', 'lost'].map((j) => `js/${j}.js?v=k6`);
+const CSS = ['style', 'pages', 'kids', 'today', 'app'].map((c) => `css/${c}.css?v=k7`);
+const JS = ['core', 'voice', 'voices', 'lines', 'know', 'kid', 'data', 'kinds', 'skin', 'sweet', 'stage', 'teacher', 'trace', 'home', 'letters', 'numbers', 'words', 'rhymes', 'lesson', 'games', 'today', 'shelf', 'maker', 'parents', 'lost'].map((j) => `js/${j}.js?v=k7`);
 const SHELL = ['./', ...PAGES, ...CSS, ...JS, 'vendor/three.min.js', 'manifest.json', 'img/ball.webp', 'img/pot.webp', 'img/golla.webp'];
 
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CODE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

@@ -1,11 +1,11 @@
 // Every letter has a mould. Hear it, see its word, write it, and the mould fills.
-import { $, $$, store, speak, blip, reduced, T } from './core.js?v=k6';
-import { me, start, poke, say } from './teacher.js?v=k6';
-import { LETTERS, readOut, withWord, PICS, INSIDE } from './data.js?v=k6';
-import { starts, forLetter, SAY } from './lines.js?v=k6';
-import { note as learn, one } from './know.js?v=k6';
-import { Trace } from './trace.js?v=k6';
-import { drop, stuck, wiggle, age, bnNum } from './kid.js?v=k6';
+import { $, $$, store, speak, blip, reduced, T } from './core.js?v=k7';
+import { me, start, poke, say } from './teacher.js?v=k7';
+import { LETTERS, readOut, withWord, PICS, INSIDE } from './data.js?v=k7';
+import { starts, forLetter, SAY } from './lines.js?v=k7';
+import { note as learn, one } from './know.js?v=k7';
+import { Trace } from './trace.js?v=k7';
+import { drop, stuck, wiggle, age, bnNum } from './kid.js?v=k7';
 start('#s-let');
 const full = new Set(store.get('letters', []).filter((c) => LETTERS.some((l) => l.ch === c))), all = $$('.moulds .mould'), ex = $('#ex'); let cur;
 const tell = (t) => ($('#sl-say').textContent = Array.isArray(t) ? T(...t) : t);

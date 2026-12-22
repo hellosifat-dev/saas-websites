@@ -1,7 +1,7 @@
 // Every sentence that is said out loud and is built from a word, a number or a letter, in one place.
 // all() lists the whole lot, so that a recording can be made of each and none is missed.
-import { ANIMALS, FRUITS, COLOURS, NUMS, LETTERS, PICS, RHYMES, CAST, LINES, withWord, INSIDE } from './data.js?v=k6';
-import { sentences } from './voice.js?v=k6';
+import { ANIMALS, FRUITS, COLOURS, NUMS, LETTERS, PICS, RHYMES, CAST, LINES, withWord, INSIDE } from './data.js?v=k7';
+import { sentences } from './voice.js?v=k7';
 const b = (s) => `<b lang="bn">${s}</b>`;
 
 export const give = (w, i = 0) => [`${i ? 'এবার' : 'আমাকে'} ${b(w.bn)} দাও!`, `${i ? 'Now I want' : 'Give me'} ${b(w.bn)}!`];

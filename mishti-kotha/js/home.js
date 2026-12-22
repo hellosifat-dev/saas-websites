@@ -1,11 +1,11 @@
 // Home: feed it the fruit it asks for, pick a plate, pick a friend, and the grown-ups' door.
-import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak, canSay, warm } from './core.js?v=k6';
-import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k6';
-import { CAST, FRUITS, gen } from './data.js?v=k6';
-import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k6';
-import { give, SAY } from './lines.js?v=k6';
-import { note as learn, one, day } from './know.js?v=k6';
-import { shelf } from './shelf.js?v=k6';
+import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak, canSay, warm } from './core.js?v=k7';
+import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k7';
+import { CAST, FRUITS, gen } from './data.js?v=k7';
+import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k7';
+import { give, SAY } from './lines.js?v=k7';
+import { note as learn, one, day } from './know.js?v=k7';
+import { shelf } from './shelf.js?v=k7';
 // the request shows its fruit too, for the youngest and for devices with no Bangla voice
 const hintPic = () => (ageKey() === 's' || !canSay() ? want.img : null);
 
@@ -59,7 +59,7 @@ const here = () => { const c = innerHeight * 0.55; for (const [s, f] of spots) {
 if (me) { me.next = here; stage.hooks.push(() => { if (me.before || me.bed) return; const s = here(); if (s !== me.slot) { me.eye = null; me.go(s, 0.8); if (s === door) me.w.feel('think', 'chin', 1.6); } }); }
 
 /* ---------- an unattended tour ---------- */
-if (isReel) import('./reel.js?v=k6').then((m) => m.tour({ eat, bites, get want() { return want; }, show }));
+if (isReel) import('./reel.js?v=k7').then((m) => m.tour({ eat, bites, get want() { return want; }, show }));
 
 /* ---------- stuck in the hero: ask again, then show which fruit ---------- */
 const inHero = () => me?.slot === hero && !busy && document.visibilityState === 'visible' && hero.getBoundingClientRect().bottom > 0;

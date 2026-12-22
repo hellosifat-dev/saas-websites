@@ -105,3 +105,5 @@ body.p-games { background: var(--wallp), #ff8a5c; --fd: #ff8a5c; } .room-g { pad
 @media (max-width: 859px) { .h-txt p, .h-txt .do { position: relative; z-index: 2; } } @media (min-width: 600px) and (max-width: 859px) { .alpona { width: 116vw; height: 116vw; left: 22vw; top: -42vw; } }
 @media (min-width: 600px) and (max-width: 859px) { .play .opt3[style*="--n:4"], .play .opt3[style*="--n: 4"], .play[data-g="epor"] .opt3[style*="--n: 4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } .play[data-g="epor"] .opt3[style*="--n"] .op3 { aspect-ratio: 1; } }
 @media (max-width: 859px) { .play .l-q .btn + .hear-q { margin-top: 18px; } }
+@media (max-width: 859px) { .play[data-g="dokan"] .buyer { position: absolute; left: 0; top: -112px; margin: 0; } }
+@media (max-width: 859px) and (max-height: 700px) { .play[data-g="dokan"] .buyer { top: -84px; } .play[data-g="dokan"] .buyer img { width: 66px; border-width: 5px; } }

@@ -1,11 +1,11 @@
 // The parents' room: a small sum at the door, then progress, settings and prices.
-import { $, $$, store, T, ui, setUi, soundOn, setSound, voices, speak, blip, rate } from './core.js?v=k6';
-import { me, start, say } from './teacher.js?v=k6';
-import { LETTERS, ANIMALS, FRUITS, COLOURS, RHYMES, NUMS, PICS, gen } from './data.js?v=k6';
-import { VOICES, chosen, choose, play, keep, isKept } from './voice.js?v=k6';
-import { SAY, GUEST, ta } from './lines.js?v=k6';
-import { today, list, count, day, forget } from './know.js?v=k6';
-import { age, ageKey, total } from './kid.js?v=k6';
+import { $, $$, store, T, ui, setUi, soundOn, setSound, voices, speak, blip, rate } from './core.js?v=k7';
+import { me, start, say } from './teacher.js?v=k7';
+import { LETTERS, ANIMALS, FRUITS, COLOURS, RHYMES, NUMS, PICS, gen } from './data.js?v=k7';
+import { VOICES, chosen, choose, play, keep, isKept } from './voice.js?v=k7';
+import { SAY, GUEST, ta } from './lines.js?v=k7';
+import { today, list, count, day, forget } from './know.js?v=k7';
+import { age, ageKey, total } from './kid.js?v=k7';
 const gate = $('#gate'), room = $('#room'), bnd = (v) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]), num = (s) => +String(s).trim().replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
 start('#s-gate');
 

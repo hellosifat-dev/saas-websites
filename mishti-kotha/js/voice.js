@@ -1,5 +1,5 @@
 // The recorded voices: which one is chosen, and playing its clips one whole sentence at a time.
-import { VOICES } from './voices.js?v=k6';
+import { VOICES } from './voices.js?v=k7';
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem('mishti-' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('mishti-' + k, JSON.stringify(v)); } catch { /* private window */ } } };
 
 /** Take a line apart into the sentences that are recorded. Nothing is ever cut or joined inside a sentence. */

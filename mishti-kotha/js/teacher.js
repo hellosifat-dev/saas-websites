@@ -1,9 +1,9 @@
 // The child's own teacher, the night pot in the footer and the menu: the same on every page.
-import { $, $$, pick, babble, reduced, esc, T, ui, speak, mouth } from './core.js?v=k6';
-import { Stage, mine } from './stage.js?v=k6';
-import { LINES, CAST } from './data.js?v=k6';
-import { SAY } from './lines.js?v=k6';
-import './kid.js?v=k6';
+import { $, $$, pick, babble, reduced, esc, T, ui, speak, mouth } from './core.js?v=k7';
+import { Stage, mine } from './stage.js?v=k7';
+import { LINES, CAST } from './data.js?v=k7';
+import { SAY } from './lines.js?v=k7';
+import './kid.js?v=k7';
 export const stage = new Stage();
 export const spec = mine();
 /** Its name in Bangla letters: the four who live here have one, a name typed in the maker stays as it was typed. */

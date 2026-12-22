@@ -1,6 +1,6 @@
 // What the child knows: every game writes here, and every game asks here what to bring back.
 // Each thing has a step from 0 to 5. A right answer moves it up, a wrong one down, and the higher it stands the longer it rests.
-import { store, shuffle } from './core.js?v=k6';
+import { store, shuffle } from './core.js?v=k7';
 const REST = [0, 0, 1, 3, 7, 14];
 export const day = (t = Date.now()) => Math.floor((t - new Date(t).getTimezoneOffset() * 60000) / 864e5);
 let all = store.get('know', {});

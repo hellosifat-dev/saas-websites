@@ -1,10 +1,10 @@
 // The play room: six small games about the world, and the door to the feeding game. Each one is four to six rounds and then it ends by itself.
-import { $, $$, reduced, blip, store, shuffle, T, wait, speak, warm, esc } from './core.js?v=k6';
-import { me, start, say, line, poke, spec } from './teacher.js?v=k6';
-import { PICS, NUMS } from './data.js?v=k6';
-import { drop, stuck, wiggle, rain, ageKey, hint } from './kid.js?v=k6';
-import { SAY, CALLS, calls, SWEETS, wantSweet, wantSweets, price, MIXES, mixed, makeIt, isThis, BIG, bigger } from './lines.js?v=k6';
-import { note as learn, one } from './know.js?v=k6';
+import { $, $$, reduced, blip, store, shuffle, T, wait, speak, warm, esc } from './core.js?v=k7';
+import { me, start, say, line, poke, spec } from './teacher.js?v=k7';
+import { PICS, NUMS } from './data.js?v=k7';
+import { drop, stuck, wiggle, rain, ageKey, hint } from './kid.js?v=k7';
+import { SAY, CALLS, calls, SWEETS, wantSweet, wantSweets, price, MIXES, mixed, makeIt, isThis, BIG, bigger } from './lines.js?v=k7';
+import { note as learn, one } from './know.js?v=k7';
 start('#s-games');
 const hub = $('#hub'), play = $('#play'), q = $('#q'), dots = $('#dots'), title = $('#p-h'), digits = (v) => String(v).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]), bn = (s) => `<b lang="bn">${s}</b>`;
 const img = (w) => `<img src="${w.img}" alt="" width="640" height="640">`, sw = (s, cls = '') => `<img class="${cls}" src="${s.img}" alt="" width="160" height="160">`, pick = (a) => a[Math.floor(Math.random() * a.length)], by = (o) => o[ageKey()];
