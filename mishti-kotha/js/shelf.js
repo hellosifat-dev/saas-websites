@@ -1,6 +1,6 @@
 // The child's own shop: every shondesh pressed for a guest stays on the shelf. Kept in this browser as a few letters, never as a picture.
-import { $, $$, store, T, esc } from './core.js?v=k4';
-import { PICS, gen } from './data.js?v=k4';
+import { $, $$, store, T, esc } from './core.js?v=k5';
+import { PICS, gen } from './data.js?v=k5';
 export const DOUGH = ['#f6dfb4', '#ffb3c6', '#c5e08a', '#ffc25a'], SHAPE = ['round', 'leaf', 'square', 'drop'], TOP = ['pista', 'rose', 'kesar'];
 /** One pressed shondesh. o: { l: letter, c: dough, s: shape, t: topping or null } */
 export const shondesh = (o) => `<i class="shd ${SHAPE[o.s] || 'round'}" style="--c:${DOUGH[o.c] || DOUGH[0]}" aria-hidden="true"><b lang="bn">${esc(o.l)}</b>${o.t == null ? '' : `<i class="tp ${TOP[o.t]}"></i>`}</i>`;

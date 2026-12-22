@@ -1,13 +1,13 @@
 // Today's guest: one small story a day. A knock at the door, eight things to do together, a goodbye, and then it is over.
 // It never starts the next one by itself, nothing is lost by missing a day, and a guest waits until there is time.
-import { $, $$, store, speak, blip, reduced, T, wait, shuffle, warm } from './core.js?v=k4';
-import { me, start, say, poke, line, spec } from './teacher.js?v=k4';
-import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS, RHYMES } from './data.js?v=k4';
-import { GUESTS, GUEST, SAY, came, starts, forLetter, seek, give, ta } from './lines.js?v=k4';
-import { note as learn, one, day } from './know.js?v=k4';
-import { ageKey, age, stuck, wiggle, drop, rain } from './kid.js?v=k4';
-import { Trace } from './trace.js?v=k4';
-import { shondesh, keepIt, DOUGH, TOP } from './shelf.js?v=k4';
+import { $, $$, store, speak, blip, reduced, T, wait, shuffle, warm } from './core.js?v=k5';
+import { me, start, say, poke, line, spec } from './teacher.js?v=k5';
+import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS, RHYMES } from './data.js?v=k5';
+import { GUESTS, GUEST, SAY, came, starts, forLetter, seek, give, ta } from './lines.js?v=k5';
+import { note as learn, one, day } from './know.js?v=k5';
+import { ageKey, age, stuck, wiggle, drop, rain } from './kid.js?v=k5';
+import { Trace } from './trace.js?v=k5';
+import { shondesh, keepIt, DOUGH, TOP } from './shelf.js?v=k5';
 start('#s-today');
 const q = $('#q'), tray = $('#t-tray'), seat = $('#seat'), door = $('#guest-door'), Q = (s) => $(s, q), K = ageKey(), STEPS = 8;
 const b = (s) => `<b lang="bn">${s}</b>`, join = (...l) => [l.map((x) => x[0]).join(' '), l.map((x) => x[1]).join(' ')];

@@ -1,5 +1,5 @@
 // Shared by every page: helpers, the syrup menu, forms, small sounds and page transitions.
-import * as rec from './voice.js?v=k4';
+import * as rec from './voice.js?v=k5';
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,7 +40,7 @@ export function blip(notes, len = 0.09, type = 'triangle') { if (!on) return; tr
 export const babble = (text) => blip(Array.from({ length: Math.min(7, Math.max(2, Math.round(text.length / 5))) }, () => 360 + Math.random() * 260), 0.085);
 
 /* ---------- talking: a recorded voice first (see voice.js), then the browser's own Bangla voice where the device has one ---------- */
-const can = 'speechSynthesis' in window; let vb = null, ve = null;
+const can = !!window.speechSynthesis; let vb = null, ve = null;
 const find = () => { const v = speechSynthesis.getVoices(); vb = v.find((x) => /^bn[-_]BD/i.test(x.lang)) || v.find((x) => /^bn/i.test(x.lang)) || null; ve = v.find((x) => /^en[-_](GB|IN)/i.test(x.lang)) || v.find((x) => /^en/i.test(x.lang)) || null; H.classList.toggle('has-voice', canSay()); dispatchEvent(new CustomEvent('voices')); };
 if (can) { find(); speechSynthesis.addEventListener?.('voiceschanged', find); }
 /** Which voices this device has: { bn, en } names, or null. */

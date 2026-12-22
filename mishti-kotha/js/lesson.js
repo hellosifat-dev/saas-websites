@@ -1,10 +1,10 @@
 // The feeding game. Ten little rounds of five kinds. A wrong answer is never the end: try again until it is right.
-import { $, $$, reduced, blip, store, shuffle, T, wait } from './core.js?v=k4';
-import { me, start, say, line, poke, spec } from './teacher.js?v=k4';
-import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k4';
-import { drop, stuck, wiggle, rain, age, hint } from './kid.js?v=k4';
-import { give, where, forLetter, SAY } from './lines.js?v=k4';
-import { note as learn, one } from './know.js?v=k4';
+import { $, $$, reduced, blip, store, shuffle, T, wait } from './core.js?v=k5';
+import { me, start, say, line, poke, spec } from './teacher.js?v=k5';
+import { PICS, ANIMALS, FRUITS, COLOURS, NUMS, LETTERS } from './data.js?v=k5';
+import { drop, stuck, wiggle, rain, age, hint } from './kid.js?v=k5';
+import { give, where, forLetter, SAY } from './lines.js?v=k5';
+import { note as learn, one } from './know.js?v=k5';
 start('#s-lesson');
 const q = $('#q'), jar = $('#l-bar'), bn = (s) => `<b lang="bn">${s}</b>`, few = (a, w, k = age().choices) => shuffle([w, ...shuffle(a.filter((x) => x !== w)).slice(0, k - 1)]);
 const withPic = LETTERS.filter((l) => l.pic && !l.pic.includes('golla') && l.ch !== 'ঙ');

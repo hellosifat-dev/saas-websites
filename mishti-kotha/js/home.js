@@ -1,12 +1,12 @@
 // Home: feed it the fruit it asks for, pick a plate, write a letter, pick a friend, and the grown-ups' door.
-import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak, canSay, warm } from './core.js?v=k4';
-import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k4';
-import { CAST, LETTERS, FRUITS, readOut, gen } from './data.js?v=k4';
-import { Trace } from './trace.js?v=k4';
-import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k4';
-import { give, SAY } from './lines.js?v=k4';
-import { note as learn, one, day } from './know.js?v=k4';
-import { shelf } from './shelf.js?v=k4';
+import { $, $$, first, reduced, isReel, shuffle, pick, store, shaker, esc, blip, T, speak, canSay, warm } from './core.js?v=k5';
+import { stage, spec, me, start, say, line, poke } from './teacher.js?v=k5';
+import { CAST, LETTERS, FRUITS, readOut, gen } from './data.js?v=k5';
+import { Trace } from './trace.js?v=k5';
+import { drop, stuck, wiggle, pile, total, bnNum, ageKey } from './kid.js?v=k5';
+import { give, SAY } from './lines.js?v=k5';
+import { note as learn, one, day } from './know.js?v=k5';
+import { shelf } from './shelf.js?v=k5';
 // the request shows its fruit too, for the youngest and for devices with no Bangla voice
 const hintPic = () => (ageKey() === 's' || !canSay() ? want.img : null);
 
@@ -65,7 +65,7 @@ const here = () => { const c = innerHeight * 0.55; for (const [s, f] of spots) {
 if (me) { me.next = here; stage.hooks.push(() => { if (me.before || me.bed) return; const s = here(); if (s !== me.slot) { me.eye = null; me.go(s, 0.8); if (s === door) me.w.feel('think', 'chin', 1.6); } }); }
 
 /* ---------- an unattended tour ---------- */
-if (isReel) import('./reel.js?v=k4').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
+if (isReel) import('./reel.js?v=k5').then((m) => m.tour({ eat, bites, get want() { return want; }, show, tr }));
 
 /* ---------- stuck in the hero: ask again, then show which fruit ---------- */
 const inHero = () => me?.slot === hero && !busy && document.visibilityState === 'visible' && hero.getBoundingClientRect().bottom > 0;

@@ -344,3 +344,8 @@ body { overscroll-behavior-y: none; }
 .hear-q { min-height: 46px; } @media (min-width: 860px) and (max-width: 1180px) { #nav a, #nav > button { min-width: 42px; text-align: center; justify-content: center; padding-inline: 7px; } .head .logo { flex: none; } }
 @media (min-width: 860px) { .nu-pick { display: grid; grid-template-columns: repeat(5, 78px); justify-content: start; } .nu-pick button { width: auto; } }
 @media (min-width: 860px) and (max-width: 1040px) { .pa-grid { grid-template-columns: minmax(0, 1fr); } .nu-pick { grid-template-columns: repeat(5, minmax(0, 68px)); } }
+@media (max-width: 859px) {
+  .night { margin-bottom: 40px; } #f-hit { top: 290px; } .foot::before { top: calc(270px + 74vw); }
+  .mk-st { height: 37svh; } .mak #mk-n { scroll-margin: 45svh 0 24px; } .mak:has(#mk-n:focus) .mk-st { position: relative; top: 0; } .mak #mk-n:focus { scroll-margin-top: 100px; }
+  .rh-list { grid-auto-rows: 1fr; } .rh-list button { height: 100%; align-content: center; } .rh-list > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
