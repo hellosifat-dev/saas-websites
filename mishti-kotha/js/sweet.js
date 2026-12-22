@@ -1,7 +1,7 @@
 // A sweet with a temperament: a real rosogolla with a face pressed into it. Its moods are in how it sits, sinks, leans, wobbles and hops.
 import * as THREE from '../vendor/three.min.js';
-import { KINDS, EYES, MOODS, DEFAULT } from './kinds.js?v=k3';
-import { crust, dress, syrup, clay, wonky, lumps } from './skin.js?v=k3';
+import { KINDS, EYES, MOODS, DEFAULT } from './kinds.js?v=k4';
+import { crust, dress, syrup, clay, wonky, lumps } from './skin.js?v=k4';
 const { PI, sin, cos, min, max, abs, hypot } = Math;
 const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), mix = (a, b, k) => a + (b - a) * k, rnd = (a, b) => a + Math.random() * (b - a);
 
@@ -81,7 +81,7 @@ export class Sweet {
   step(dt, still = false) {
     const M = this.M, f = this.f, e = M.energy; this.t += dt; this.hold -= dt; if (!this.quiet) this.idle += dt; const bored = this.idle > M.bore, T = this.t;
     if (this.hold <= 0) { this.face = 'calm'; this.pose = this.keep || (this.seated ? 'rim' : M.tap && !bored ? 'cross' : 'rest'); if (this.idle > M.bore * 2.6) { this.asleep = true; this.face = 'sleep'; this.pose = this.seated ? 'rim' : 'sleep'; } else if (bored && !this.yawned) { this.yawned = true; this.feel('yawn', 'yawn', 2); this.idle = M.bore + 0.1; } } if (!bored) this.yawned = false; if (this.cover) { this.face = this.cover === 'peek' ? 'think' : 'shut'; this.pose = 'cover'; }
-    const W = { smile: M.smile, open: 0, brow: M.brow, lid: min(0.5, max(M.lid || 0, this.E.lid || 0) + (bored ? 0.2 : 0)), squint: 0, blush: M.blush || 0.12, tilt: 0, skew: 0, small: 1, ...FACE[this.face] }; if (this.face !== 'sleep' && this.face !== 'shut') W.lid = max(W.lid, (M.lid || 0) * 0.6, (this.E.lid || 0) * 0.8); if (this.want) Object.assign(W, this.want); if (this.talkT > 0) { this.talkT -= dt; W.open = 0.2 + 0.5 * abs(sin(T * 13)) * (0.6 + 0.4 * sin(T * 31)); } const k = min(1, dt * 12); for (const n in f) f[n] += (W[n] - f[n]) * k;
+    const W = { smile: M.smile, open: 0, brow: M.brow, lid: min(0.5, max(M.lid || 0, this.E.lid || 0) + (bored ? 0.2 : 0)), squint: 0, blush: M.blush || 0.12, tilt: 0, skew: 0, small: 1, ...FACE[this.face] }; if (this.face !== 'sleep' && this.face !== 'shut') W.lid = max(W.lid, (M.lid || 0) * 0.6, (this.E.lid || 0) * 0.8); if (this.want) Object.assign(W, this.want); const said = this.voiceOpen?.(); if (said != null) { this.talkT = 0; this.idle = 0; W.open = 0.1 + 0.85 * said; } else if (this.talkT > 0) { this.talkT -= dt; W.open = 0.2 + 0.5 * abs(sin(T * 13)) * (0.6 + 0.4 * sin(T * 31)); } const k = min(1, dt * 12); for (const n in f) f[n] += (W[n] - f[n]) * (n === 'open' && said != null ? min(1, dt * 24) : k);
     this.blink -= dt; if (this.blink < 0) { this.blink = rnd(1.8, 4.5); this.bl = 1; } this.bl = max(0, this.bl - dt * 6.5); const bl = sin(min(1, this.bl) * PI);
     /* head: a spring towards what it is looking at */
     let lx = this.look.x, ly = this.look.y; if (M.away && hypot(lx, ly) < 0.5 && !this.hold) { lx = lx > 0 ? -0.9 : 0.9; ly = -0.3; } if (bored && !this.asleep) { lx = sin(T * 0.6) * 0.9; ly = 0.3 + sin(T * 0.9) * 0.2; } if (this.asleep) { lx = 0.15; ly = -0.4; } lx = clamp(lx, -1.3, 1.3); ly = clamp(ly, -1, 1); const st = 70 * e, dm = 11; this.vyaw += ((lx * 0.62 - this.yaw) * st - this.vyaw * dm) * dt; this.yaw += this.vyaw * dt; this.vpitch += ((-ly * 0.42 - this.pitch) * st - this.vpitch * dm) * dt; this.pitch += this.vpitch * dt; if (this.spin) { const s = min(this.spin, dt * 11); this.spin -= s; this.turned = (this.turned || 0) + s; if (this.spin <= 0.001) { this.spin = 0; this.turned = 0; } }

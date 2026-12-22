@@ -1,11 +1,11 @@
 // What every children's page shares: the child's age, the sweet jar, help when a child is stuck, and a shower of sweets.
-import { $, $$, store, blip, reduced, T, voices } from './core.js?v=k3';
+import { $, $$, store, blip, reduced, T, canSay, hush } from './core.js?v=k4';
 
 /* ---------- age, set by a grown-up in the parents' room ---------- */
 export const AGES = {
   s: { choices: 2, max: 5, pass: 0.74, stray: 0.55, score: false },
   m: { choices: 3, max: 10, pass: 0.9, stray: 0.34, score: true },
-  l: { choices: 4, max: 10, pass: 0.93, stray: 0.28, score: true },
+  l: { choices: 4, max: 20, pass: 0.93, stray: 0.28, score: true },
 };
 export const ageKey = () => (AGES[store.get('age', 'm')] ? store.get('age', 'm') : 'm');
 export const age = () => AGES[ageKey()];
@@ -14,7 +14,7 @@ document.documentElement.dataset.age = ageKey();
 /* ---------- a picture in Golla's bubble when the words can't be heard ----------
    The youngest always see the picture. Older children on a device with no Bangla voice see a peek at part of it, so it is still a game. */
 export function hint(w) {
-  if (!w) return null; const s = ageKey() === 's'; if (!s && voices().bn) return null; if (w.c) return { c: w.c };
+  if (!w) return null; const s = ageKey() === 's'; if (!s && canSay()) return null; if (w.c) return { c: w.c };
   const img = w.img || w.pic; if (!img) return null; return s ? img : { src: img, x: Math.round(32 + Math.random() * 36), y: Math.round(32 + Math.random() * 36) };
 }
 
@@ -72,7 +72,7 @@ export function rain(n = 26) {
 
 /* ---------- the jar on the home page, piled with what was earned ---------- */
 export function pile(el, list) {
-  if (!el) return; const j = jar(), all = Object.entries(j).flatMap(([k, v]) => Array.from({ length: Math.min(v, 30) }, () => k)), shown = all.slice(-60).map((k, i) => [k, (i * 7919) % 97]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
+  if (!el) return; const j = jar(), all = Object.entries(j).filter(([k]) => JAR[k]).flatMap(([k, v]) => Array.from({ length: Math.min(v, 30) }, () => k)), shown = all.slice(-60).map((k, i) => [k, (i * 7919) % 97]).sort((a, b) => a[1] - b[1]).map((x) => x[0]);
   // a loose heap, not neat rows: each row sits a little off the one below
   el.innerHTML = ''; shown.forEach((k, i) => { const im = new Image(); im.src = JAR[k].img; im.alt = ''; im.loading = 'lazy'; const row = Math.floor(i / 6), col = i % 6, j = ((i * 53) % 9) - 4; im.style.left = (col * 15.5 + (row % 2) * 7 + 1 + j * 0.5) + '%'; im.style.bottom = (row * 10.5 + Math.abs(j) * 0.6) + '%'; im.style.rotate = ((i * 47) % 70 - 35) + 'deg'; im.style.zIndex = row; el.append(im); });
   if (list) list.innerHTML = Object.entries(JAR).map(([k, s]) => `<li><img src="${s.img}" alt="" width="160" height="160" loading="lazy"><span><b lang="bn">${s.bn}</b> <small>${T(s.why[0], s.why[1])}</small></span><output>${bnNum(j[k])}</output></li>`).join('');
@@ -86,9 +86,9 @@ export function pile(el, list) {
   setInterval(() => { if (document.hidden || shown) return; const t = got() + 5; sessionStorage.setItem(K, t); if (t >= mins * 60) rest(); }, 5000);
   function rest() {
     shown = true; const d = document.createElement('div'); d.className = 'rest'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'rest-h');
-    d.innerHTML = `<div class="rest-in"><img src="img/golla.webp" alt="" width="320" height="320"><h2 id="rest-h">${T('চলো একটু বিশ্রাম নিই', 'Time for a little rest')}</h2><p>${T('চোখ দুটো একটু জিরোক। একটু পানি খাও, হাত-পা নাড়াও। পরে আবার খেলব!', 'Let your eyes rest. Have some water, stretch your arms and legs. We can play again later!')}</p><button type="button" class="hold" id="rest-go"><i></i><span>${T('বড়রা: চেপে ধরে রাখুন', 'Grown-ups: press and hold')}</span></button></div>`;
+    d.innerHTML = `<div class="rest-in"><img src="img/golla.webp" alt="" width="320" height="320"><h2 id="rest-h">${T('চলো একটু বিশ্রাম নিই', 'Time for a little rest')}</h2><p>${T('চোখ দুটি একটু জিরোক। একটু পানি খাও, হাত-পা নাড়াও। পরে আবার খেলব!', 'Let your eyes rest. Have some water, stretch your arms and legs. We can play again later!')}</p><button type="button" class="hold" id="rest-go"><i></i><span>${T('বড়রা: চেপে ধরে রাখুন', 'Grown-ups: press and hold')}</span></button></div>`;
     document.body.append(d); document.documentElement.classList.add('resting'); blip([660, 520, 390], 0.06);
-    try { speechSynthesis.cancel(); } catch { /* no voice */ }
+    hush();
     const b = d.querySelector('#rest-go'); let h; b.focus({ preventScroll: true });
     const go = () => { b.classList.add('on'); h = setTimeout(() => { sessionStorage.setItem(K, '0'); d.hidden = true; d.replaceChildren(); document.documentElement.classList.remove('resting'); shown = false; }, 2000); };
     const stop = () => { b.classList.remove('on'); clearTimeout(h); };

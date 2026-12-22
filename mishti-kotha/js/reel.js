@@ -1,6 +1,6 @@
 // The unattended tour: ?reel on the home page.
-import { $, wait } from './core.js?v=k3';
-import { me, stage } from './teacher.js?v=k3';
+import { $, wait } from './core.js?v=k4';
+import { me, stage } from './teacher.js?v=k4';
 export async function tour(h) {
   const go = (y, ms) => new Promise((done) => { const a = scrollY, t0 = performance.now(), f = (n) => { const k = Math.min(1, (n - t0) / ms), e = k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; scrollTo({ top: a + (y - a) * e, behavior: 'instant' }); k < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); }), top = (s, o = 0) => $(s).getBoundingClientRect().top + scrollY + o;
   await wait(2600); const wrong = h.bites.find((b) => b.w.k !== h.want.k); await h.eat(wrong); await wait(2300); await h.eat(h.bites.find((b) => b.w.k === h.want.k)); await wait(2300);
