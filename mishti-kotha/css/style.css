@@ -104,3 +104,6 @@ html:not(.js) .bubble, html:not(.js) #shake, html:not(.js) .board, html:not(.js)
 @media (min-width: 860px) and (max-width: 1180px) { .logo small { display: none; } #nav a, #nav > button { padding-inline: 9px; font-size: 17px; } .h-txt .btn { font-size: 19px; padding-inline: 18px; min-height: 50px; } .h-txt .do { gap: 8px; } }
 @media (min-width: 860px) and (max-height: 800px) { .h-txt { top: 92px; } .h-txt p { margin: 14px 0; font-size: 17px; } .h-txt h1 { font-size: min(6.2vw, 11.6svh); } .bite { --s: min(9.4vw, 15.5svh); } .bite small { font-size: 16px; } }
 @media (min-width: 860px) and (max-height: 720px) { .h-txt p { display: none; } .h-txt h1 { margin-bottom: 18px; } }
+
+/* reading and touch */
+::selection { background: #ffd66b; color: #3a1414; }
