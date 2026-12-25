@@ -437,7 +437,7 @@
   .ctable thead th{font-size:15px}
   .ctable .grp th{padding:10px}
   .cl-wrap{--g:28px}
-  .cl-month{grid-template-columns:1fr;gap:0}
+  .cl-month{grid-template-columns:minmax(0,1fr);gap:0}
   .cl-rail{left:6px}
   .rel::before{left:-29px}
   .cl-month > h2{grid-column:1;position:static;padding:20px 0 0 28px}
@@ -489,4 +489,14 @@
   .fr-row .k{min-width:0}
   .frame{height:auto;min-height:380px}
   .panel-f{position:static}
+}
+
+/* small phones: all three plans fit beside each other */
+@media (max-width:400px){
+  .ctable th,.ctable td{padding:12px 5px}
+  .ctable td:first-child,.ctable th:first-child{padding-left:12px}
+}
+@media (max-width:345px){
+  .ctable th,.ctable td{font-size:12.5px;padding:10px 3px}
+  .ctable thead th{font-size:13.5px}
 }

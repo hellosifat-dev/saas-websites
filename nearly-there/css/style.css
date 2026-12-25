@@ -78,3 +78,6 @@ input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; h
 .off { content-visibility: hidden; } .off, .off::before, .off::after { animation: none !important; } .screen:not([data-w='ring']) .ring, .screen:not([data-w='kettle']) .ld { display: none; }
 .slats::before { will-change: transform; } .flaps i { will-change: rotate; } .reel-w ul { will-change: transform; }
 .bag.away { visibility: hidden; } .bag.away .win { display: none; }
+
+/* smallest phones: the menu button stays on screen */
+@media (max-width: 345px) { .menu-btn { padding: 0 10px; margin-left: 0; } }
