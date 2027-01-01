@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baki | The shop book, as a dashboard</title>
+<meta name="description" content="A dashboard for a small shop that looks and works like the red ledger on the counter: cash in, cash out, who owes money, what is left on the shelf.">
+<link rel="canonical" href="https://baki.sifat.codes/">
+<meta name="theme-color" content="#A3151C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23a3151c'/%3E%3Cpath d='M9 4v56' stroke='%23ffd9a0' stroke-width='3' stroke-dasharray='6 5'/%3E%3Cpath d='M20 16h34v22H20z' fill='%23fcfdff'/%3E%3Cpath d='M26 24h22M26 31h14' stroke='%2317264d' stroke-width='3.5'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Baki"><meta property="og:title" content="Baki | The shop book, as a dashboard"><meta property="og:description" content="A dashboard for a small shop that looks and works like the red ledger on the counter: cash in, cash out, who owes money, what is left on the shelf."><meta property="og:url" content="https://baki.sifat.codes/"><meta property="og:image" content="https://baki.sifat.codes/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Baki | The shop book, as a dashboard"><meta name="twitter:description" content="A dashboard for a small shop that looks and works like the red ledger on the counter: cash in, cash out, who owes money, what is left on the shelf."><meta name="twitter:image" content="https://baki.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,400..800&family=Anek+Latin:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Baki","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"A dashboard for a small shop that looks and works like the red ledger on the counter: cash in, cash out, who owes money, what is left on the shelf.","url":"https://baki.sifat.codes/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="cover">
+  <a class="plate" href="index.html"><b data-shop="name">Mita Store</b><span>Book <span data-shop="book" style="display:inline;border:0;padding:0;margin:0">14</span></span></a>
+  <nav class="tabs" aria-label="The book"><ul>
+    <li><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.6-5-2-9-2v14c4 0 7 .4 9 2 2-1.6 5-2 9-2V4c-4 0-7 .4-9 2zM12 6v14"/></svg>Day book</a></li>
+    <li><a href="dues.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4.5 3.6-7 8-7s7.4 2.5 8 7"/></svg>Who owes<i data-n="due"></i></a></li>
+    <li><a href="shelf.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18M3 20h18M5 11V5h4v6M11 11V7h3v4M17 11V4h2v7M5 20v-5h5v5M14 20v-6h4v6"/></svg>Shelf<i data-n="low"></i></a></li>
+    <li><a href="month.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>Month</a></li>
+    <li><a href="cover.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Cover</a></li>
+  </ul></nav>
+  <p class="by"><a href="https://sifat.codes/">Website by Sifat Ahmed</a></p>
+</header>
+<main class="block" id="main" tabindex="-1">
+<noscript><p>The book needs JavaScript to add up. Please turn it on.</p></noscript>
+<div class="head turn">
+  <button class="ic" id="prev" type="button" aria-label="The day before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div><h1 id="date">Today</h1></div>
+  <button class="ic" id="next" type="button" aria-label="The next day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <p id="when" aria-live="polite">Today</p>
+  <button class="btn" id="now" type="button" hidden>Back to today</button>
+</div>
+<div class="sides" role="group" aria-label="Which page"><button type="button" data-side="in" aria-pressed="true">Money in</button><button type="button" data-side="out" aria-pressed="false">Money out</button></div>
+<div class="spread" id="spread" data-side="in">
+  <section class="leaf" id="p-in" aria-labelledby="h-in">
+    <h2><span id="h-in">Money in</span><small></small></h2>
+    <ul class="lines"></ul>
+    <form class="write" id="sale" novalidate>
+      <div class="r"><label class="sr" for="what">What was sold</label><input class="field" id="what" list="goods" placeholder="What was sold" autocomplete="off" maxlength="60"><label class="sr" for="amt">Amount</label><input class="field num" id="amt" placeholder="Amount" inputmode="decimal" autocomplete="off" maxlength="9"></div>
+      <div id="who-box" hidden><label class="sr" for="who">Who takes it on credit</label><input class="field" id="who" list="folk" placeholder="Who takes it on credit" autocomplete="off" maxlength="40"></div>
+      <div class="r three"><div class="step" role="group" aria-label="How many"><button type="button" data-step="-1" aria-label="One less">−</button><output id="qty" class="num">1</output><button type="button" data-step="1" aria-label="One more">+</button></div><div class="pay" role="group" aria-label="How it was paid"><button type="button" data-pay="cash" aria-pressed="true">Cash</button><button type="button" data-pay="due" aria-pressed="false">On credit</button></div><button class="btn ink" type="submit">Write it</button></div>
+      <p class="why" id="sale-why" role="alert"></p>
+      <datalist id="goods"></datalist><datalist id="folk"></datalist>
+    </form>
+    <div class="feet"></div>
+  </section>
+  <section class="leaf" id="p-out" aria-labelledby="h-out">
+    <h2><span id="h-out">Money out</span><small></small></h2>
+    <ul class="lines"></ul>
+    <form class="write" id="cost" novalidate>
+      <div class="r"><label class="sr" for="for">What it was for</label><input class="field" id="for" list="costs" placeholder="What it was for" autocomplete="off" maxlength="60"><label class="sr" for="paid">Amount paid</label><input class="field num" id="paid" placeholder="Amount" inputmode="decimal" autocomplete="off" maxlength="9"></div>
+      <button class="btn ink" type="submit">Write it</button>
+      <p class="why" id="cost-why" role="alert"></p>
+      <datalist id="costs"></datalist>
+    </form>
+    <div class="feet"></div>
+  </section>
+</div>
+<section class="drawer" aria-labelledby="h-dr">
+  <div><h2 id="h-dr">The cash drawer</h2>
+    <dl class="sumup"><div><dt>In the morning</dt><dd id="opening"></dd></div><div><dt>Came in</dt><dd id="d-in"></dd></div><div><dt>Went out</dt><dd id="d-out"></dd></div><div class="eq"><dt id="eq">In the drawer now</dt><dd id="should"></dd></div></dl></div>
+  <div id="count"><h3>Count the notes</h3><div class="notes" id="notes"></div><p class="verdict" id="verdict" aria-live="polite"></p></div>
+</section>
+</main>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/day.js"></script>
+</body>
+</html>
