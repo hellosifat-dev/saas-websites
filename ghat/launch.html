@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabins | Ghat</title>
+<meta name="description" content="One launch from the side. Every window is a cabin: a dark one is free, a lit one is sold.">
+<link rel="canonical" href="https://ghat.sifat.codes/launch.html">
+<meta name="theme-color" content="#F7F4EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315535f'/%3E%3Cpath d='M6 40h46l8-6c-2 12-8 18-16 18H14c-5 0-8-5-8-12z' fill='%23f7f4ea'/%3E%3Cpath d='M12 24h34v14H12z' fill='%23f7f4ea'/%3E%3Cpath d='M16 28h6v6h-6zM26 28h6v6h-6zM36 28h6v6h-6z' fill='%23ffb52e'/%3E%3Cpath d='M18 12h8v10h-8z' fill='%23d43f35'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ghat"><meta property="og:title" content="Cabins | Ghat"><meta property="og:description" content="One launch from the side. Every window is a cabin: a dark one is free, a lit one is sold."><meta property="og:url" content="https://ghat.sifat.codes/launch.html"><meta property="og:image" content="https://ghat.sifat.codes/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cabins | Ghat"><meta name="twitter:description" content="One launch from the side. Every window is a cabin: a dark one is free, a lit one is sold."><meta name="twitter:image" content="https://ghat.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="mark" href="index.html"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M10 0h6v7h-6z" fill="#D43F35"/><path d="M5 8h25v10H5z" fill="#173C46"/><path d="M8 11h4v4H8zM15 11h4v4h-4zM22 11h4v4h-4z" fill="#FFD071"/><path d="M0 19h33l9-4c-2 9-7 15-14 15H7c-4 0-7-4-7-11z" fill="#173C46"/></svg>Padma Night Line</a>
+  <nav aria-label="Main"><a href="index.html">Tonight</a><a href="launch.html" aria-current="page">Cabins</a><a href="tickets.html">Tickets</a><a href="money.html">Money</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p>The board needs JavaScript. Please turn it on.</p></noscript>
+<section class="quay" aria-label="The launch">
+  <div class="hd"><div><h1 class="sr">Cabins of one launch</h1><label><span class="sr">Which launch</span><select class="field pickship" id="which"></select></label><p id="to" style="margin-top:6px"></p></div>
+    <dl class="facts"><div><dt>Cabins sold</dt><dd id="c-cab"></dd></div><div><dt>On the deck</dt><dd id="c-deck"></dd></div><div><dt>Tickets on board</dt><dd id="c-on"></dd></div><div><dt>Fares</dt><dd id="c-fares"></dd></div><div><dt>Still to pay</dt><dd id="c-open"></dd></div></dl></div>
+  <div class="deckbox" id="ship"></div>
+  <ul class="keys"><li><i></i>Free</li><li><i class="lit"></i>Sold</li><li><i class="owes"></i>Sold, pays on board</li></ul>
+</section>
+<div class="desk"><section id="side" aria-label="The chosen cabin"></section><section aria-labelledby="h-k"><h2 id="h-k" style="margin-bottom:12px">What is free</h2><ul class="kinds" id="kinds"></ul></section></div>
+</main>
+<footer class="foot"><p>Ghat is a demo. The line, its launches and its passengers are made up.</p><a href="https://sifat.codes/">Website by Sifat Ahmed</a></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/launch.js"></script>
+</body>
+</html>

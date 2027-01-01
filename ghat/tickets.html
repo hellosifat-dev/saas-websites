@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tickets | Ghat</title>
+<meta name="description" content="Every ticket of tonight: find it, take the money, tick it off at the gangway.">
+<link rel="canonical" href="https://ghat.sifat.codes/tickets.html">
+<meta name="theme-color" content="#F7F4EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315535f'/%3E%3Cpath d='M6 40h46l8-6c-2 12-8 18-16 18H14c-5 0-8-5-8-12z' fill='%23f7f4ea'/%3E%3Cpath d='M12 24h34v14H12z' fill='%23f7f4ea'/%3E%3Cpath d='M16 28h6v6h-6zM26 28h6v6h-6zM36 28h6v6h-6z' fill='%23ffb52e'/%3E%3Cpath d='M18 12h8v10h-8z' fill='%23d43f35'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ghat"><meta property="og:title" content="Tickets | Ghat"><meta property="og:description" content="Every ticket of tonight: find it, take the money, tick it off at the gangway."><meta property="og:url" content="https://ghat.sifat.codes/tickets.html"><meta property="og:image" content="https://ghat.sifat.codes/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tickets | Ghat"><meta name="twitter:description" content="Every ticket of tonight: find it, take the money, tick it off at the gangway."><meta name="twitter:image" content="https://ghat.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="mark" href="index.html"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M10 0h6v7h-6z" fill="#D43F35"/><path d="M5 8h25v10H5z" fill="#173C46"/><path d="M8 11h4v4H8zM15 11h4v4h-4zM22 11h4v4h-4z" fill="#FFD071"/><path d="M0 19h33l9-4c-2 9-7 15-14 15H7c-4 0-7-4-7-11z" fill="#173C46"/></svg>Padma Night Line</a>
+  <nav aria-label="Main"><a href="index.html">Tonight</a><a href="launch.html">Cabins</a><a href="tickets.html" aria-current="page">Tickets</a><a href="money.html">Money</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p>The board needs JavaScript. Please turn it on.</p></noscript>
+<div class="page"><h1>Tickets</h1>
+  <div class="tools"><label class="sr" for="f-q">Find a name, phone number, cabin or ticket</label><input class="field wide" id="f-q" type="search" placeholder="Name, phone, cabin or ticket" autocomplete="off"><label class="sr" for="f-ship">Launch</label><select class="field" id="f-ship"><option value="">All launches</option></select><label class="sr" for="f-what">Which tickets</label><select class="field" id="f-what"><option value="">All tickets</option><option value="cabin">Cabins</option><option value="deck">Deck places</option><option value="open">Not paid</option><option value="off">Not on board</option></select><button class="btn end" id="save" type="button">Save as a table</button></div>
+  <p id="n" aria-live="polite" style="color:var(--soft);margin-bottom:6px"></p>
+  <table id="table"><thead><tr><th class="num"><button type="button" data-by="id">Ticket</button></th><th><button type="button" data-by="who">Who</button></th><th><button type="button" data-by="s">Launch</button></th><th><button type="button" data-by="c">Cabin</button></th><th class="num"><button type="button" data-by="amt">Price</button></th><th>Money</th><th>Gangway</th></tr></thead><tbody id="rows"></tbody></table>
+  <div class="empty" id="none" hidden><p>No ticket matches that.</p><button class="btn" id="clear" type="button">Show all tickets</button></div>
+  <div id="pages"><button class="btn" id="back" type="button">Back</button><span id="where"></span><button class="btn" id="more" type="button">Next</button></div>
+</div>
+</main>
+<footer class="foot"><p>Ghat is a demo. The line, its launches and its passengers are made up.</p><a href="https://sifat.codes/">Website by Sifat Ahmed</a></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tickets.js"></script>
+</body>
+</html>

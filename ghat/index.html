@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ghat | Tonight on the river</title>
+<meta name="description" content="A dashboard for a night launch company: where every launch is on the river, which cabins are still dark, and who leaves when.">
+<link rel="canonical" href="https://ghat.sifat.codes/">
+<meta name="theme-color" content="#F7F4EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2315535f'/%3E%3Cpath d='M6 40h46l8-6c-2 12-8 18-16 18H14c-5 0-8-5-8-12z' fill='%23f7f4ea'/%3E%3Cpath d='M12 24h34v14H12z' fill='%23f7f4ea'/%3E%3Cpath d='M16 28h6v6h-6zM26 28h6v6h-6zM36 28h6v6h-6z' fill='%23ffb52e'/%3E%3Cpath d='M18 12h8v10h-8z' fill='%23d43f35'/%3E%3C/svg%3E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ghat"><meta property="og:title" content="Ghat | Tonight on the river"><meta property="og:description" content="A dashboard for a night launch company: where every launch is on the river, which cabins are still dark, and who leaves when."><meta property="og:url" content="https://ghat.sifat.codes/"><meta property="og:image" content="https://ghat.sifat.codes/og.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Ghat | Tonight on the river"><meta name="twitter:description" content="A dashboard for a night launch company: where every launch is on the river, which cabins are still dark, and who leaves when."><meta name="twitter:image" content="https://ghat.sifat.codes/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700..900&family=Sofia+Sans:wght@400..800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Ghat","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"A dashboard for a night launch company: where every launch is on the river, which cabins are still dark, and who leaves when.","url":"https://ghat.sifat.codes/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+  <a class="mark" href="index.html"><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M10 0h6v7h-6z" fill="#D43F35"/><path d="M5 8h25v10H5z" fill="#173C46"/><path d="M8 11h4v4H8zM15 11h4v4h-4zM22 11h4v4h-4z" fill="#FFD071"/><path d="M0 19h33l9-4c-2 9-7 15-14 15H7c-4 0-7-4-7-11z" fill="#173C46"/></svg>Padma Night Line</a>
+  <nav aria-label="Main"><a href="index.html" aria-current="page">Tonight</a><a href="launch.html">Cabins</a><a href="tickets.html">Tickets</a><a href="money.html">Money</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<noscript><p>The board needs JavaScript. Please turn it on.</p></noscript>
+<h1 class="sr">Tonight on the river</h1>
+<div class="night">
+  <section class="watch" aria-labelledby="h-b"><div class="hd"><h2 id="h-b">Leaving tonight</h2></div><ul id="board"></ul>
+    <div class="signal"><label for="signal">River signal</label><select class="field" id="signal"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select><p id="sig-say" aria-live="polite"></p></div></section>
+  <section class="chart-sea" aria-label="The river">
+    <div class="seabox"><svg id="map" viewBox="0 0 1040 470" role="group" aria-label="Map of the river from Dhaka to the coast">
+      <rect class="ground" x="-400" y="-300" width="1900" height="1100"/><path class="field" d="M0 0h210l60 90-120 70L0 130zM470 470l70-120 150 30 60 90zM500 0h200l-40 70-130 30zM150 470l40-70 120 10 40 60z"/>
+      <rect class="dusk" x="-400" y="-300" width="1900" height="1100"/>
+      <path class="sea" d="M980 0c-40 50-70 60-62 110 6 42 44 44 40 84-4 36-44 46-38 90 6 40 44 36 46 70 2 36-16 70-20 116h100V0z"/><path class="sea" d="M980 2c20-50-20-90 4-150V-300h520V800H940c-20-60 30-120 6-332l80-100z"/>
+      <path class="arm" d="M200 800C250 640 244 560 270 478C300 380 340 300 405 182M210-300C250-180 262-90 300-10C330 60 360 120 405 182"/><g id="routes"></g>
+      <path class="sand" d="M470 168c20-12 56-12 78-2-20 12-56 14-78 2zM612 236c14-8 40-8 54 0-14 8-40 9-54 0zM700 118c16-10 44-8 58 2-16 10-44 8-58-2zM960 250c6-26 22-40 34-34 6 22-12 52-34 34zM968 130c8-20 26-26 34-16-2 20-22 32-34 16z"/>
+      <g id="towns"></g><g id="ships"></g>
+      <g transform="translate(30 36)"><path d="M0 0l16-7v14z" fill="#ECF4F0"/><path d="M16 0h26" stroke="#ECF4F0" stroke-width="2"/><text x="50" y="6" fill="#ECF4F0" font-size="17" font-family="Sofia Sans, sans-serif">North</text></g>
+    </svg></div>
+    <div class="time"><button class="play" id="run" type="button" aria-pressed="false" aria-label="Let the clock run"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4l13 8-13 8z"/><path class="b" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><output id="clock" for="pull"></output><label><span class="sr">The clock, from 4:40 pm to 6 am</span><input type="range" id="pull" min="1000" max="1800" step="1"></label></div>
+  </section>
+</div>
+<section class="quay" aria-labelledby="s-name">
+  <div class="hd"><div><h2 id="s-name"></h2><p><span id="s-to"></span>. <span id="s-late"></span></p></div>
+    <dl class="facts"><div><dt>Cabins sold</dt><dd id="s-cab"></dd></div><div><dt>On the deck</dt><dd id="s-deck"></dd></div><div><dt>Fares</dt><dd id="s-fares"></dd></div><div><dt>Still to pay</dt><dd id="s-open"></dd></div></dl>
+    <div class="acts"><button class="btn" id="later" type="button">30 min later</button><button class="btn" id="sooner" type="button">30 min sooner</button><a class="btn lamp" id="s-link" href="launch.html">Sell a cabin</a></div></div>
+  <div class="deckbox" id="ship"></div>
+  <ul class="keys"><li><i></i>Free</li><li><i class="lit"></i>Sold</li><li><i class="owes"></i>Sold, pays on board</li></ul>
+</section>
+</main>
+<footer class="foot"><p>Ghat is a demo. The line, its launches and its passengers are made up.</p><a href="https://sifat.codes/">Website by Sifat Ahmed</a></footer>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ship.js"></script>
+<script src="js/river.js"></script>
+</body>
+</html>
